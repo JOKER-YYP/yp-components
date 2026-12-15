@@ -1,0 +1,43 @@
+{
+  "name": "yp-react",
+  "version": "0.1.0",
+  "description": "YP UI for React (Ant Design style install)",
+  "license": "MIT",
+  "main": "./dist/yp-react.umd.js",
+  "module": "./dist/yp-react.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/yp-react.es.js",
+      "require": "./dist/yp-react.umd.js"
+    },
+    "./dist/index.css": "./dist/yp-react.css",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "sideEffects": ["**/*.css"],
+  "scripts": {
+    "build": "vite build && tsc -p tsconfig.build.json",
+    "clean": "rimraf dist",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "react": "^18.0.0",
+    "react-dom": "^18.0.0"
+  },
+  "dependencies": {
+    "yp-shared": "workspace:^",
+    "yp-theme": "workspace:^"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11"
+  }
+}

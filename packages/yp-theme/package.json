@@ -1,0 +1,25 @@
+{
+  "name": "yp-theme",
+  "version": "0.1.0",
+  "description": "YP shared theme styles",
+  "license": "MIT",
+  "main": "./dist/index.css",
+  "exports": {
+    ".": "./dist/index.css",
+    "./index.css": "./dist/index.css",
+    "./button.css": "./dist/button.css",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "clean": "rimraf dist",
+    "typecheck": "node -e \"process.exit(0)\""
+  },
+  "dependencies": {
+    "yp-tokens": "workspace:^"
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1"
+  }
+}

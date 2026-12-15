@@ -1,0 +1,126 @@
+import type { ApiRow } from "../button/api";
+
+export const notificationPropRows: ApiRow[] = [
+  {
+    name: "title / message",
+    type: "string",
+    defaultValue: "—",
+    description: "标题",
+    version: "0.1.0",
+  },
+  {
+    name: "description / content",
+    type: "string",
+    defaultValue: "—",
+    description: "详情",
+    version: "0.1.0",
+  },
+  {
+    name: "type / theme / status",
+    type: "info | success | warning | danger | error | primary",
+    defaultValue: "—",
+    description: "类型；有类型时默认显示图标；error→danger",
+    version: "0.1.0",
+  },
+  {
+    name: "duration",
+    type: "number",
+    defaultValue: "4500",
+    description: "自动关闭（ms），0 不关闭",
+    version: "0.1.0",
+  },
+  {
+    name: "placement / position",
+    type: "topLeft | topRight | bottomLeft | bottomRight",
+    defaultValue: "topRight",
+    description: "弹出位置；亦用 position",
+    version: "0.1.0",
+  },
+  {
+    name: "closable / showClose / closeBtn",
+    type: "boolean",
+    defaultValue: "true",
+    description: "显示关闭按钮",
+    version: "0.1.0",
+  },
+  {
+    name: "icon / showIcon",
+    type: "boolean | string | VNode | ReactNode | Component",
+    defaultValue: "按 type",
+    description: "true/有 type 显示内置 SVG；false 隐藏；可自定义",
+    version: "0.1.0",
+  },
+  {
+    name: "variant / plain",
+    type: "filled | plain | boolean",
+    defaultValue: "filled",
+    description: "filled 浅色底；plain 白底描边",
+    version: "0.1.0",
+  },
+  {
+    name: "key",
+    type: "string | number",
+    defaultValue: "auto",
+    description: "唯一标识；相同 key 更新同一条",
+    version: "0.1.0",
+  },
+  {
+    name: "pauseOnHover / keepAliveOnHover",
+    type: "boolean",
+    defaultValue: "true",
+    description: "悬停暂停自动关闭",
+    version: "0.1.0",
+  },
+  {
+    name: "offset",
+    type: "number",
+    defaultValue: "16",
+    description: "距视口边缘偏移",
+    version: "0.1.0",
+  },
+  {
+    name: "onClose",
+    type: "() => void",
+    defaultValue: "—",
+    description: "关闭回调",
+    version: "0.1.0",
+  },
+  {
+    name: "onClick",
+    type: "() => void",
+    defaultValue: "—",
+    description: "点击通知回调",
+    version: "0.1.0",
+  },
+];
+
+export const notificationMethodRows: ApiRow[] = [
+  {
+    name: "Notification(config) / open",
+    type: "() => close",
+    defaultValue: "—",
+    description: "打开通知",
+    version: "0.1.0",
+  },
+  {
+    name: "Notification.success / info / warning / error / primary",
+    type: "(config) => close",
+    defaultValue: "—",
+    description: "快捷方法；error 映射 danger",
+    version: "0.1.0",
+  },
+  {
+    name: "Notification.closeAll / destroy",
+    type: "() => void",
+    defaultValue: "—",
+    description: "关闭全部",
+    version: "0.1.0",
+  },
+  {
+    name: "Notification.config",
+    type: "(cfg) => void",
+    defaultValue: "—",
+    description: "全局：duration / maxCount / placement / offset / variant",
+    version: "0.1.0",
+  },
+];

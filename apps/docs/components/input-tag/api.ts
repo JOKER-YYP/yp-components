@@ -1,0 +1,223 @@
+import type { ApiRow } from "../button/api";
+
+export const inputTagPropRows: ApiRow[] = [
+  {
+    name: "modelValue / value / v-model",
+    type: "string[]",
+    defaultValue: "[]",
+    description: "标签列表；Vue2 为 value",
+    version: "0.1.0",
+  },
+  {
+    name: "max / maxCount",
+    type: "number",
+    defaultValue: "—",
+    description: "最大标签数",
+    version: "0.1.0",
+  },
+  {
+    name: "clearable / allowClear",
+    type: "boolean",
+    defaultValue: "false",
+    description: "显示清空按钮",
+    version: "0.1.0",
+  },
+  {
+    name: "closable",
+    type: "boolean",
+    defaultValue: "true",
+    description: "标签是否可关闭",
+    version: "0.1.0",
+  },
+  {
+    name: "trigger",
+    type: `'Enter' | 'Space' | string`,
+    defaultValue: `'Enter'`,
+    description: "触发添加的按键",
+    version: "0.1.0",
+  },
+  {
+    name: "delimiter / separators",
+    type: "string | RegExp | Array",
+    defaultValue: "—",
+    description: "分隔符拆分添加",
+    version: "0.1.0",
+  },
+  {
+    name: "saveOnBlur",
+    type: "boolean",
+    defaultValue: "true",
+    description: "失焦时保存输入",
+    version: "0.1.0",
+  },
+  {
+    name: "allowDuplicate / duplicate",
+    type: "boolean",
+    defaultValue: "false",
+    description: "允许重复标签",
+    version: "0.1.0",
+  },
+  {
+    name: "collapseTags",
+    type: "boolean",
+    defaultValue: "false",
+    description: "折叠多余标签",
+    version: "0.1.0",
+  },
+  {
+    name: "maxCollapseTags / minCollapsedNum",
+    type: "number",
+    defaultValue: "1",
+    description: "折叠时保留显示数量",
+    version: "0.1.0",
+  },
+  {
+    name: "collapseTagsTooltip",
+    type: "boolean",
+    defaultValue: "false",
+    description: "折叠标签悬停显示全部",
+    version: "0.1.0",
+  },
+  {
+    name: "draggable / dragSort",
+    type: "boolean",
+    defaultValue: "false",
+    description: "拖拽排序",
+    version: "0.1.0",
+  },
+  {
+    name: "status",
+    type: `'error' | 'warning' | 'success'`,
+    defaultValue: "—",
+    description: "校验态",
+    version: "0.1.0",
+  },
+  {
+    name: "size",
+    type: `'sm' | 'md' | 'lg'`,
+    defaultValue: `'md'`,
+    description: "尺寸",
+    version: "0.1.0",
+  },
+  {
+    name: "disabled / readonly",
+    type: "boolean",
+    defaultValue: "false",
+    description: "禁用 / 只读",
+    version: "0.1.0",
+  },
+  {
+    name: "placeholder",
+    type: "string",
+    defaultValue: `'回车添加标签'`,
+    description: "占位",
+    version: "0.1.0",
+  },
+  {
+    name: "maxlength / maxLength",
+    type: "number | string",
+    defaultValue: "—",
+    description: "单次输入最大长度",
+    version: "0.1.0",
+  },
+  {
+    name: "block",
+    type: "boolean",
+    defaultValue: "false",
+    description: "块级宽度",
+    version: "0.1.0",
+  },
+];
+
+export const inputTagEventRows: ApiRow[] = [
+  {
+    name: "update:modelValue / input / onChange",
+    type: "(value: string[]) => void",
+    defaultValue: "—",
+    description: "标签列表变化",
+    version: "0.1.0",
+  },
+  {
+    name: "change",
+    type: "(value: string[]) => void",
+    defaultValue: "—",
+    description: "标签改变",
+    version: "0.1.0",
+  },
+  {
+    name: "input / onInput",
+    type: "(draft: string) => void",
+    defaultValue: "—",
+    description: "输入框内容变化",
+    version: "0.1.0",
+  },
+  {
+    name: "add-tag / addTag / onAddTag",
+    type: "(value: string | string[]) => void",
+    defaultValue: "—",
+    description: "添加标签",
+    version: "0.1.0",
+  },
+  {
+    name: "remove-tag / removeTag / onRemoveTag",
+    type: "(value, index) => void",
+    defaultValue: "—",
+    description: "移除标签",
+    version: "0.1.0",
+  },
+  {
+    name: "clear / onClear",
+    type: "() => void",
+    defaultValue: "—",
+    description: "清空",
+    version: "0.1.0",
+  },
+  {
+    name: "focus / blur",
+    type: "(event) => void",
+    defaultValue: "—",
+    description: "焦点事件",
+    version: "0.1.0",
+  },
+  {
+    name: "drag-tag / dragTag / onDragTag",
+    type: "({ from, to, value }) => void",
+    defaultValue: "—",
+    description: "拖拽排序完成",
+    version: "0.1.0",
+  },
+];
+
+export const inputTagSlotRows: ApiRow[] = [
+  {
+    name: "tag",
+    type: "{ value, index }",
+    defaultValue: "—",
+    description: "自定义标签内容",
+    version: "0.1.0",
+  },
+  {
+    name: "prefix / suffix",
+    type: "slot",
+    defaultValue: "—",
+    description: "前后缀（Vue）；React 用 prefix/suffix props",
+    version: "0.1.0",
+  },
+];
+
+export const inputTagMethodRows: ApiRow[] = [
+  {
+    name: "focus",
+    type: "() => void",
+    defaultValue: "—",
+    description: "聚焦",
+    version: "0.1.0",
+  },
+  {
+    name: "blur",
+    type: "() => void",
+    defaultValue: "—",
+    description: "失焦",
+    version: "0.1.0",
+  },
+];

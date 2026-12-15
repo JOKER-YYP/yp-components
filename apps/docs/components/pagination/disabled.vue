@@ -1,0 +1,10 @@
+<template>
+  <YpPagination
+    :current="3"
+    :total="200"
+    disabled
+    show-size-changer
+    show-total
+    show-quick-jumper
+  />
+</template>

@@ -1,0 +1,42 @@
+node_modules
+dist
+es
+lib
+*.local
+.DS_Store
+.turbo
+coverage
+*.log
+.idea
+.vscode/*
+!.vscode/extensions.json
+*.tsbuildinfo
+.cache
+
+# VitePress
+**/.vitepress/cache/
+**/.vitepress/dist/
+
+/scripts/
+/packages/scripts/
+
+# 本地调试 / 自动化临时产物
+tmp-chrome/
+tmp-chrome-profile/
+tmp-pw/
+tmp-*.txt
+_extract_*
+_extract/**
+
+# Cursor IDE（保留团队 rules）
+.cursor/*
+!.cursor/rules/
+!.cursor/rules/**
+
+# 系统与环境
+Thumbs.db
+*.swp
+*.swo
+.env
+.env.*
+!.env.example

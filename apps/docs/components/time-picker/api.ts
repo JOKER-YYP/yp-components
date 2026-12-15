@@ -1,0 +1,178 @@
+import type { ApiRow } from "../button/api";
+
+export const timePickerPropRows: ApiRow[] = [
+  {
+    name: "modelValue / value",
+    type: `string | [string|null, string|null] | null`,
+    defaultValue: "—",
+    description: "时间；范围为二元组",
+    version: "0.1.0",
+  },
+  {
+    name: "format / valueFormat",
+    type: "string",
+    defaultValue: `'HH:mm:ss'`,
+    description: "展示 / 绑定格式",
+    version: "0.1.0",
+  },
+  {
+    name: "isRange / range",
+    type: "boolean",
+    defaultValue: "false",
+    description: "范围选择；React 可用 TimePicker.RangePicker",
+    version: "0.1.0",
+  },
+  {
+    name: "clearable / allowClear",
+    type: "boolean",
+    defaultValue: "false",
+    description: "可清空",
+    version: "0.1.0",
+  },
+  {
+    name: "placeholder / startPlaceholder / endPlaceholder / rangePlaceholder",
+    type: "string / [string,string]",
+    defaultValue: "locale",
+    description: "占位",
+    version: "0.1.0",
+  },
+  {
+    name: "rangeSeparator / separator",
+    type: "string",
+    defaultValue: `' ~ '`,
+    description: "范围分隔符",
+    version: "0.1.0",
+  },
+  {
+    name: "hourStep / minuteStep / secondStep",
+    type: "number",
+    defaultValue: "1",
+    description: "时分秒步长",
+    version: "0.1.0",
+  },
+  {
+    name: "disabledHours / disabledMinutes / disabledSeconds",
+    type: "Function",
+    defaultValue: "—",
+    description: "禁用时分秒",
+    version: "0.1.0",
+  },
+  {
+    name: "hideDisabledOptions",
+    type: "boolean",
+    defaultValue: "false",
+    description: "隐藏禁用项",
+    version: "0.1.0",
+  },
+  {
+    name: "showNow",
+    type: "boolean",
+    defaultValue: "true",
+    description: "显示「此刻」",
+    version: "0.1.0",
+  },
+  {
+    name: "needConfirm / showConfirm",
+    type: "boolean",
+    defaultValue: "true",
+    description: "需点确定才提交（默认开启，面板底部显示确定）",
+    version: "0.1.0",
+  },
+  {
+    name: "size",
+    type: `'sm' | 'md' | 'lg' | ...`,
+    defaultValue: `'md'`,
+    description: "尺寸；可继承 Form",
+    version: "0.1.0",
+  },
+  {
+    name: "disabled / readonly",
+    type: "boolean",
+    defaultValue: "false",
+    description: "禁用 / 只读",
+    version: "0.1.0",
+  },
+  {
+    name: "status",
+    type: `'success' | 'warning' | 'error'`,
+    defaultValue: "—",
+    description: "校验态",
+    version: "0.1.0",
+  },
+  {
+    name: "borderless / bordered",
+    type: "boolean",
+    defaultValue: "false",
+    description: "无边框",
+    version: "0.1.0",
+  },
+  {
+    name: "block",
+    type: "boolean",
+    defaultValue: "false",
+    description: "块级宽度",
+    version: "0.1.0",
+  },
+  {
+    name: "open / defaultOpen",
+    type: "boolean",
+    defaultValue: "—",
+    description: "面板显隐",
+    version: "0.1.0",
+  },
+  {
+    name: "popupClassName / popperClass / overlayClassName",
+    type: "string",
+    defaultValue: "—",
+    description: "面板 class",
+    version: "0.1.0",
+  },
+];
+
+export const timePickerEventRows: ApiRow[] = [
+  {
+    name: "update:modelValue / change / onChange",
+    type: "(value) => void",
+    defaultValue: "—",
+    description: "值变化",
+    version: "0.1.0",
+  },
+  {
+    name: "clear / onClear",
+    type: "() => void",
+    defaultValue: "—",
+    description: "清空",
+    version: "0.1.0",
+  },
+  {
+    name: "visible-change / onVisibleChange / onOpenChange",
+    type: "(visible) => void",
+    defaultValue: "—",
+    description: "面板显隐",
+    version: "0.1.0",
+  },
+  {
+    name: "focus / blur",
+    type: "(e) => void",
+    defaultValue: "—",
+    description: "焦点",
+    version: "0.1.0",
+  },
+];
+
+export const timePickerMethodRows: ApiRow[] = [
+  {
+    name: "focus / blur",
+    type: "() => void",
+    defaultValue: "—",
+    description: "聚焦 / 失焦",
+    version: "0.1.0",
+  },
+  {
+    name: "open / close",
+    type: "() => void",
+    defaultValue: "—",
+    description: "打开 / 关闭面板",
+    version: "0.1.0",
+  },
+];

@@ -1,0 +1,148 @@
+import type { ApiRow } from "../button/api";
+
+export const descriptionsPropRows: ApiRow[] = [
+  {
+    name: "title",
+    type: "string | slot",
+    defaultValue: "—",
+    description: "标题；支持 #title 插槽",
+    version: "0.1.0",
+  },
+  {
+    name: "extra",
+    type: "string | slot",
+    defaultValue: "—",
+    description: "标题区右侧操作；#extra",
+    version: "0.2.0",
+  },
+  {
+    name: "column",
+    type: "number | { xs?, sm?, md?, lg?, xl?, xxl? }",
+    defaultValue: "2",
+    description: "每行列数 默认 2）；支持响应式对象；行末自动补满 span",
+    version: "0.1.0",
+  },
+  {
+    name: "items",
+    type: "DescriptionItemBase[]",
+    defaultValue: "[]",
+    description:
+      "数据项；字段含 label / value|content / span / rowspan / 样式类名等",
+    version: "0.1.0",
+  },
+  {
+    name: "bordered / border / borderless",
+    type: "boolean",
+    defaultValue: "false",
+    description: "边框；borderless 优先置为无边框",
+    version: "0.1.0",
+  },
+  {
+    name: "size",
+    type: "sm | md | lg | small | medium | large",
+    defaultValue: "md",
+    description: "尺寸",
+    version: "0.1.0",
+  },
+  {
+    name: "layout / direction / labelPlacement",
+    type: "'horizontal' | 'vertical' / left | top",
+    defaultValue: "horizontal",
+    description: "整体布局",
+    version: "0.2.0",
+  },
+  {
+    name: "itemLayout",
+    type: "'horizontal' | 'vertical'",
+    defaultValue: "同 layout",
+    description: "单元格内 label/content 排列",
+    version: "0.2.0",
+  },
+  {
+    name: "colon / separator",
+    type: "boolean / string",
+    defaultValue: "true / :",
+    description: "是否显示冒号；colon=false 隐藏",
+    version: "0.2.0",
+  },
+  {
+    name: "tableLayout",
+    type: "'fixed' | 'auto'",
+    defaultValue: "auto",
+    description: "表格布局",
+    version: "0.2.0",
+  },
+  {
+    name: "labelStyle / contentStyle",
+    type: "CSSProperties",
+    defaultValue: "—",
+    description: "标签/内容样式",
+    version: "0.2.0",
+  },
+  {
+    name: "labelClassName / contentClassName",
+    type: "string",
+    defaultValue: "—",
+    description: "标签/内容类名",
+    version: "0.2.0",
+  },
+  {
+    name: "labelAlign",
+    type: "'left' | 'right' | 'center'",
+    defaultValue: "left",
+    description: "标签对齐",
+    version: "0.2.0",
+  },
+  {
+    name: "contentEmptyPlaceholder",
+    type: "string",
+    defaultValue: "—",
+    description: "空内容占位符",
+    version: "0.2.0",
+  },
+];
+
+export const descriptionsItemPropRows: ApiRow[] = [
+  {
+    name: "label",
+    type: "string | slot",
+    defaultValue: "—",
+    description: "标签；#label",
+    version: "0.2.0",
+  },
+  {
+    name: "value / content / default",
+    type: "string | number | boolean | slot",
+    defaultValue: "—",
+    description: "内容；默认插槽",
+    version: "0.2.0",
+  },
+  {
+    name: "span",
+    type: "number",
+    defaultValue: "1",
+    description: "列占用数",
+    version: "0.1.0",
+  },
+  {
+    name: "rowspan",
+    type: "number",
+    defaultValue: "1",
+    description: "行合并",
+    version: "0.2.0",
+  },
+  {
+    name: "labelAlign / align",
+    type: "'left' | 'right' | 'center'",
+    defaultValue: "—",
+    description: "标签对齐 / 内容对齐",
+    version: "0.2.0",
+  },
+  {
+    name: "labelStyle / contentStyle / labelClassName / contentClassName",
+    type: "CSSProperties / string",
+    defaultValue: "—",
+    description: "单项样式与类名",
+    version: "0.2.0",
+  },
+];

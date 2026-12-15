@@ -1,0 +1,171 @@
+import type { ApiRow } from "../button/api";
+
+export const popconfirmPropRows: ApiRow[] = [
+  {
+    name: "title / content",
+    type: "string | ReactNode",
+    defaultValue: "—",
+    description: "确认文案",
+    version: "0.1.0",
+  },
+  {
+    name: "description",
+    type: "string | ReactNode",
+    defaultValue: "—",
+    description: "补充说明",
+    version: "0.1.0",
+  },
+  {
+    name: "okText / confirmButtonText / positiveText",
+    type: "string | null",
+    defaultValue: "确定",
+    description: "确认按钮文案；传 null 可隐藏",
+    version: "0.1.0",
+  },
+  {
+    name: "cancelText / cancelButtonText / negativeText",
+    type: "string | null",
+    defaultValue: "取消",
+    description: "取消按钮文案；传 null 可隐藏",
+    version: "0.1.0",
+  },
+  {
+    name: "showCancel",
+    type: "boolean",
+    defaultValue: "true",
+    description: "是否显示取消按钮",
+    version: "0.1.0",
+  },
+  {
+    name: "okType / confirmButtonType",
+    type: "string",
+    defaultValue: "primary",
+    description: "确认按钮类型；也可由 theme 推导",
+    version: "0.1.0",
+  },
+  {
+    name: "theme",
+    type: "default | warning | danger",
+    defaultValue: "default",
+    description: "主题，影响图标与确认按钮强调色",
+    version: "0.1.0",
+  },
+  {
+    name: "placement",
+    type: "top | bottom | left | right | 边角别名",
+    defaultValue: "top",
+    description: "位置",
+    version: "0.1.0",
+  },
+  {
+    name: "trigger",
+    type: "click | hover | focus | contextmenu",
+    defaultValue: "click",
+    description: "触发方式",
+    version: "0.1.0",
+  },
+  {
+    name: "open / visible / show / v-model",
+    type: "boolean | null",
+    defaultValue: "null",
+    description: "受控展开",
+    version: "0.1.0",
+  },
+  {
+    name: "disabled",
+    type: "boolean",
+    defaultValue: "false",
+    description: "禁用（点击不弹出）",
+    version: "0.1.0",
+  },
+  {
+    name: "showIcon / hideIcon",
+    type: "boolean",
+    defaultValue: "true",
+    description: "是否显示提示图标",
+    version: "0.1.0",
+  },
+  {
+    name: "showArrow / arrow",
+    type: "boolean",
+    defaultValue: "true",
+    description: "是否显示箭头",
+    version: "0.1.0",
+  },
+  {
+    name: "width",
+    type: "number | string",
+    defaultValue: "—",
+    description: "浮层宽度",
+    version: "0.1.0",
+  },
+  {
+    name: "offset",
+    type: "number",
+    defaultValue: "8",
+    description: "与触发器间距",
+    version: "0.1.0",
+  },
+];
+
+export const popconfirmEventRows: ApiRow[] = [
+  {
+    name: "confirm",
+    type: "(e?: MouseEvent) => void",
+    defaultValue: "—",
+    description: "点击确定",
+    version: "0.1.0",
+  },
+  {
+    name: "cancel",
+    type: "(e?: MouseEvent) => void",
+    defaultValue: "—",
+    description: "点击取消",
+    version: "0.1.0",
+  },
+  {
+    name: "openChange / showChange / update:*",
+    type: "(open: boolean) => void",
+    defaultValue: "—",
+    description: "展开状态变化",
+    version: "0.1.0",
+  },
+];
+
+export const popconfirmSlotRows: ApiRow[] = [
+  {
+    name: "default",
+    type: "slot",
+    defaultValue: "—",
+    description: "触发器",
+    version: "0.1.0",
+  },
+  {
+    name: "title",
+    type: "slot",
+    defaultValue: "—",
+    description: "标题",
+    version: "0.1.0",
+  },
+  {
+    name: "description",
+    type: "slot",
+    defaultValue: "—",
+    description: "描述",
+    version: "0.1.0",
+  },
+  {
+    name: "icon",
+    type: "slot",
+    defaultValue: "—",
+    description: "图标",
+    version: "0.1.0",
+  },
+  {
+    name: "actions",
+    type: "slot",
+    defaultValue: "—",
+    description: "底部操作区",
+    version: "0.1.0",
+  },
+];

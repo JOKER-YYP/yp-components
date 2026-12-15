@@ -1,0 +1,535 @@
+.yp-btn {
+  --yp-btn-color: var(--yp-color-text);
+  --yp-btn-bg: var(--yp-color-bg-subtle);
+  --yp-btn-border: var(--yp-color-border);
+  --yp-btn-hover-color: var(--yp-color-text);
+  --yp-btn-hover-bg: #e8edf3;
+  --yp-btn-hover-border: var(--yp-color-border-strong);
+  --yp-btn-active-color: var(--yp-color-text);
+  --yp-btn-active-bg: #dfe5ec;
+  --yp-btn-active-border: var(--yp-color-border-strong);
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: var(--yp-control-height-md);
+  padding: 0 15px;
+  font-family: var(--yp-font-sans);
+  font-size: var(--yp-font-size-md);
+  font-weight: 400;
+  line-height: 1;
+  color: var(--yp-btn-color);
+  background: var(--yp-btn-bg);
+  border: 1px solid var(--yp-btn-border);
+  border-radius: var(--yp-radius-sm);
+  cursor: pointer;
+  user-select: none;
+  white-space: nowrap;
+  vertical-align: middle;
+  transition:
+    color var(--yp-duration-base) var(--yp-ease-standard),
+    background-color var(--yp-duration-base) var(--yp-ease-standard),
+    border-color var(--yp-duration-base) var(--yp-ease-standard);
+}
+
+.yp-btn:hover:not(:disabled):not(.yp-btn--loading) {
+  color: var(--yp-btn-hover-color);
+  background: var(--yp-btn-hover-bg);
+  border-color: var(--yp-btn-hover-border);
+}
+
+.yp-btn:active:not(:disabled):not(.yp-btn--loading) {
+  color: var(--yp-btn-active-color);
+  background: var(--yp-btn-active-bg);
+  border-color: var(--yp-btn-active-border);
+}
+
+.yp-btn:focus {
+  outline: none;
+}
+
+.yp-btn:focus-visible {
+  outline: 2px solid var(--yp-color-calibrate);
+  outline-offset: 2px;
+}
+
+.yp-btn:disabled,
+.yp-btn--disabled {
+  cursor: not-allowed;
+  color: var(--yp-color-text-secondary);
+  background: var(--yp-color-bg-disabled);
+  border-color: var(--yp-color-border);
+  opacity: 1;
+}
+
+.yp-btn:disabled:hover,
+.yp-btn--disabled:hover {
+  color: var(--yp-color-text-secondary);
+  background: var(--yp-color-bg-disabled);
+  border-color: var(--yp-color-border);
+}
+
+/* Themes — base (filled) defaults */
+.yp-btn--primary {
+  --yp-btn-color: var(--yp-color-text-inverse);
+  --yp-btn-bg: var(--yp-color-primary);
+  --yp-btn-border: var(--yp-color-primary);
+  --yp-btn-hover-color: var(--yp-color-text-inverse);
+  --yp-btn-hover-bg: var(--yp-color-primary-hover);
+  --yp-btn-hover-border: var(--yp-color-primary-hover);
+  --yp-btn-active-color: var(--yp-color-text-inverse);
+  --yp-btn-active-bg: var(--yp-color-primary-active);
+  --yp-btn-active-border: var(--yp-color-primary-active);
+}
+
+.yp-btn--success {
+  --yp-btn-color: var(--yp-color-text-inverse);
+  --yp-btn-bg: var(--yp-color-success);
+  --yp-btn-border: var(--yp-color-success);
+  --yp-btn-hover-color: var(--yp-color-text-inverse);
+  --yp-btn-hover-bg: var(--yp-color-success-hover);
+  --yp-btn-hover-border: var(--yp-color-success-hover);
+  --yp-btn-active-color: var(--yp-color-text-inverse);
+  --yp-btn-active-bg: var(--yp-color-success-active);
+  --yp-btn-active-border: var(--yp-color-success-active);
+}
+
+.yp-btn--warning {
+  --yp-btn-color: var(--yp-color-text-inverse);
+  --yp-btn-bg: var(--yp-color-warning);
+  --yp-btn-border: var(--yp-color-warning);
+  --yp-btn-hover-color: var(--yp-color-text-inverse);
+  --yp-btn-hover-bg: var(--yp-color-warning-hover);
+  --yp-btn-hover-border: var(--yp-color-warning-hover);
+  --yp-btn-active-color: var(--yp-color-text-inverse);
+  --yp-btn-active-bg: var(--yp-color-warning-active);
+  --yp-btn-active-border: var(--yp-color-warning-active);
+}
+
+.yp-btn--danger {
+  --yp-btn-color: var(--yp-color-text-inverse);
+  --yp-btn-bg: var(--yp-color-danger);
+  --yp-btn-border: var(--yp-color-danger);
+  --yp-btn-hover-color: var(--yp-color-text-inverse);
+  --yp-btn-hover-bg: var(--yp-color-danger-hover);
+  --yp-btn-hover-border: var(--yp-color-danger-hover);
+  --yp-btn-active-color: var(--yp-color-text-inverse);
+  --yp-btn-active-bg: var(--yp-color-danger-active);
+  --yp-btn-active-border: var(--yp-color-danger-active);
+}
+
+.yp-btn--info {
+  --yp-btn-color: var(--yp-color-text-inverse);
+  --yp-btn-bg: var(--yp-color-info);
+  --yp-btn-border: var(--yp-color-info);
+  --yp-btn-hover-color: var(--yp-color-text-inverse);
+  --yp-btn-hover-bg: var(--yp-color-info-hover);
+  --yp-btn-hover-border: var(--yp-color-info-hover);
+  --yp-btn-active-color: var(--yp-color-text-inverse);
+  --yp-btn-active-bg: var(--yp-color-info-active);
+  --yp-btn-active-border: var(--yp-color-info-active);
+}
+
+/* Variants */
+.yp-btn--outline,
+.yp-btn--dashed,
+.yp-btn--text {
+  --yp-btn-bg: transparent;
+  --yp-btn-hover-bg: color-mix(in srgb, var(--yp-btn-border) 8%, transparent);
+  --yp-btn-active-bg: color-mix(in srgb, var(--yp-btn-border) 14%, transparent);
+}
+
+.yp-btn--default.yp-btn--outline,
+.yp-btn--default.yp-btn--dashed {
+  --yp-btn-color: var(--yp-color-text);
+  --yp-btn-border: var(--yp-color-border);
+  --yp-btn-hover-color: var(--yp-color-primary);
+  --yp-btn-hover-border: var(--yp-color-primary);
+  --yp-btn-active-color: var(--yp-color-primary-active);
+  --yp-btn-active-border: var(--yp-color-primary-active);
+}
+
+.yp-btn--default.yp-btn--text {
+  --yp-btn-color: var(--yp-color-text);
+  --yp-btn-border: transparent;
+  --yp-btn-hover-color: var(--yp-color-primary);
+  --yp-btn-hover-border: transparent;
+  --yp-btn-hover-bg: #1a66ff0f;
+  --yp-btn-active-color: var(--yp-color-primary-active);
+  --yp-btn-active-border: transparent;
+  --yp-btn-active-bg: #1a66ff14;
+}
+
+.yp-btn--primary.yp-btn--outline,
+.yp-btn--primary.yp-btn--dashed {
+  --yp-btn-color: var(--yp-color-primary);
+  --yp-btn-border: var(--yp-color-primary);
+  --yp-btn-hover-color: var(--yp-color-primary-hover);
+  --yp-btn-hover-border: var(--yp-color-primary-hover);
+  --yp-btn-active-color: var(--yp-color-primary-active);
+  --yp-btn-active-border: var(--yp-color-primary-active);
+}
+
+.yp-btn--primary.yp-btn--text {
+  --yp-btn-color: var(--yp-color-primary);
+  --yp-btn-border: transparent;
+  --yp-btn-hover-color: var(--yp-color-primary-hover);
+  --yp-btn-hover-border: transparent;
+  --yp-btn-hover-bg: #1a66ff0f;
+  --yp-btn-active-color: var(--yp-color-primary-active);
+  --yp-btn-active-border: transparent;
+}
+
+.yp-btn--success.yp-btn--outline,
+.yp-btn--success.yp-btn--dashed {
+  --yp-btn-color: var(--yp-color-success);
+  --yp-btn-border: var(--yp-color-success);
+  --yp-btn-hover-color: var(--yp-color-success-hover);
+  --yp-btn-hover-border: var(--yp-color-success-hover);
+  --yp-btn-active-color: var(--yp-color-success-active);
+  --yp-btn-active-border: var(--yp-color-success-active);
+}
+
+.yp-btn--success.yp-btn--text {
+  --yp-btn-color: var(--yp-color-success);
+  --yp-btn-border: transparent;
+  --yp-btn-hover-border: transparent;
+  --yp-btn-hover-bg: color-mix(in srgb, var(--yp-color-success) 10%, transparent);
+  --yp-btn-active-border: transparent;
+}
+
+.yp-btn--warning.yp-btn--outline,
+.yp-btn--warning.yp-btn--dashed {
+  --yp-btn-color: var(--yp-color-warning);
+  --yp-btn-border: var(--yp-color-warning);
+  --yp-btn-hover-color: var(--yp-color-warning-hover);
+  --yp-btn-hover-border: var(--yp-color-warning-hover);
+  --yp-btn-active-color: var(--yp-color-warning-active);
+  --yp-btn-active-border: var(--yp-color-warning-active);
+}
+
+.yp-btn--warning.yp-btn--text {
+  --yp-btn-color: var(--yp-color-warning);
+  --yp-btn-border: transparent;
+  --yp-btn-hover-border: transparent;
+  --yp-btn-hover-bg: color-mix(in srgb, var(--yp-color-warning) 10%, transparent);
+  --yp-btn-active-border: transparent;
+}
+
+.yp-btn--danger.yp-btn--outline,
+.yp-btn--danger.yp-btn--dashed {
+  --yp-btn-color: var(--yp-color-danger);
+  --yp-btn-border: var(--yp-color-danger);
+  --yp-btn-hover-color: var(--yp-color-danger-hover);
+  --yp-btn-hover-border: var(--yp-color-danger-hover);
+  --yp-btn-active-color: var(--yp-color-danger-active);
+  --yp-btn-active-border: var(--yp-color-danger-active);
+}
+
+.yp-btn--danger.yp-btn--text {
+  --yp-btn-color: var(--yp-color-danger);
+  --yp-btn-border: transparent;
+  --yp-btn-hover-border: transparent;
+  --yp-btn-hover-bg: color-mix(in srgb, var(--yp-color-danger) 10%, transparent);
+  --yp-btn-active-border: transparent;
+}
+
+.yp-btn--info.yp-btn--outline,
+.yp-btn--info.yp-btn--dashed {
+  --yp-btn-color: var(--yp-color-info);
+  --yp-btn-border: var(--yp-color-info);
+  --yp-btn-hover-color: var(--yp-color-info-hover);
+  --yp-btn-hover-border: var(--yp-color-info-hover);
+  --yp-btn-active-color: var(--yp-color-info-active);
+  --yp-btn-active-border: var(--yp-color-info-active);
+}
+
+.yp-btn--info.yp-btn--text {
+  --yp-btn-color: var(--yp-color-info);
+  --yp-btn-border: transparent;
+  --yp-btn-hover-border: transparent;
+  --yp-btn-hover-bg: color-mix(in srgb, var(--yp-color-info) 10%, transparent);
+  --yp-btn-active-border: transparent;
+}
+
+.yp-btn--dashed {
+  border-style: dashed;
+}
+
+.yp-btn--text,
+.yp-btn--link {
+  border-color: transparent;
+}
+
+/* plain / filled / quaternary / link */
+.yp-btn--plain {
+  --yp-btn-bg: color-mix(in srgb, var(--yp-btn-border) 12%, #fff);
+  --yp-btn-hover-bg: color-mix(in srgb, var(--yp-btn-border) 18%, #fff);
+  --yp-btn-active-bg: color-mix(in srgb, var(--yp-btn-border) 24%, #fff);
+}
+
+.yp-btn--default.yp-btn--plain {
+  --yp-btn-color: var(--yp-color-text);
+  --yp-btn-border: var(--yp-color-border);
+  --yp-btn-bg: var(--yp-color-bg);
+  --yp-btn-hover-color: var(--yp-color-primary);
+  --yp-btn-hover-border: var(--yp-color-primary);
+  --yp-btn-hover-bg: #1a66ff0f;
+}
+
+.yp-btn--primary.yp-btn--plain,
+.yp-btn--success.yp-btn--plain,
+.yp-btn--warning.yp-btn--plain,
+.yp-btn--danger.yp-btn--plain,
+.yp-btn--info.yp-btn--plain {
+  --yp-btn-color: var(--yp-btn-border);
+}
+
+.yp-btn--primary.yp-btn--plain {
+  --yp-btn-color: var(--yp-color-primary);
+  --yp-btn-border: var(--yp-color-primary);
+  --yp-btn-bg: #1a66ff14;
+  --yp-btn-hover-bg: #1a66ff24;
+  --yp-btn-hover-color: var(--yp-color-primary-hover);
+  --yp-btn-hover-border: var(--yp-color-primary-hover);
+}
+
+.yp-btn--success.yp-btn--plain {
+  --yp-btn-color: var(--yp-color-success);
+  --yp-btn-border: var(--yp-color-success);
+  --yp-btn-bg: color-mix(in srgb, var(--yp-color-success) 12%, #fff);
+}
+
+.yp-btn--warning.yp-btn--plain {
+  --yp-btn-color: var(--yp-color-warning);
+  --yp-btn-border: var(--yp-color-warning);
+  --yp-btn-bg: color-mix(in srgb, var(--yp-color-warning) 12%, #fff);
+}
+
+.yp-btn--danger.yp-btn--plain {
+  --yp-btn-color: var(--yp-color-danger);
+  --yp-btn-border: var(--yp-color-danger);
+  --yp-btn-bg: color-mix(in srgb, var(--yp-color-danger) 12%, #fff);
+}
+
+.yp-btn--info.yp-btn--plain {
+  --yp-btn-color: var(--yp-color-info);
+  --yp-btn-border: var(--yp-color-info);
+  --yp-btn-bg: color-mix(in srgb, var(--yp-color-info) 12%, #fff);
+}
+
+.yp-btn--filled {
+  --yp-btn-border: transparent;
+  --yp-btn-bg: var(--yp-color-bg-subtle);
+  --yp-btn-hover-bg: #e8edf3;
+  --yp-btn-active-bg: #dfe5ec;
+}
+
+.yp-btn--primary.yp-btn--filled {
+  --yp-btn-color: var(--yp-color-primary);
+  --yp-btn-bg: #1a66ff14;
+  --yp-btn-hover-bg: #1a66ff24;
+  --yp-btn-border: transparent;
+}
+
+.yp-btn--quaternary {
+  --yp-btn-bg: transparent;
+  --yp-btn-border: transparent;
+  --yp-btn-color: var(--yp-color-text-secondary);
+  --yp-btn-hover-bg: var(--yp-color-bg-subtle);
+  --yp-btn-hover-border: transparent;
+  --yp-btn-hover-color: var(--yp-color-text);
+  --yp-btn-active-bg: #e8edf3;
+  --yp-btn-active-border: transparent;
+}
+
+.yp-btn--link {
+  --yp-btn-bg: transparent;
+  --yp-btn-border: transparent;
+  --yp-btn-color: var(--yp-color-primary);
+  --yp-btn-hover-bg: transparent;
+  --yp-btn-hover-border: transparent;
+  --yp-btn-hover-color: var(--yp-color-primary-hover);
+  --yp-btn-active-color: var(--yp-color-primary-active);
+  height: auto;
+  padding: 0;
+  border: 0;
+}
+
+.yp-btn--link:hover:not(:disabled):not(.yp-btn--loading) {
+  text-decoration: underline;
+}
+
+.yp-btn--bg.yp-btn--text {
+  --yp-btn-bg: var(--yp-color-bg-subtle);
+  --yp-btn-hover-bg: #e8edf3;
+}
+
+.yp-btn--strong {
+  font-weight: 600;
+}
+
+.yp-btn--borderless {
+  border-color: transparent !important;
+}
+
+.yp-btn--custom-color {
+  --yp-btn-color: #fff;
+  --yp-btn-bg: var(--yp-btn-custom);
+  --yp-btn-border: var(--yp-btn-custom);
+  --yp-btn-hover-color: #fff;
+  --yp-btn-hover-bg: color-mix(in srgb, var(--yp-btn-custom) 88%, #fff);
+  --yp-btn-hover-border: color-mix(in srgb, var(--yp-btn-custom) 88%, #fff);
+  --yp-btn-active-color: #fff;
+  --yp-btn-active-bg: color-mix(in srgb, var(--yp-btn-custom) 82%, #000);
+  --yp-btn-active-border: color-mix(in srgb, var(--yp-btn-custom) 82%, #000);
+}
+
+.yp-btn--custom-color.yp-btn--outline,
+.yp-btn--custom-color.yp-btn--dashed,
+.yp-btn--custom-color.yp-btn--plain,
+.yp-btn--custom-color.yp-btn--text,
+.yp-btn--custom-color.yp-btn--link {
+  --yp-btn-color: var(--yp-btn-custom);
+  --yp-btn-bg: transparent;
+  --yp-btn-border: var(--yp-btn-custom);
+  --yp-btn-hover-color: var(--yp-btn-custom);
+  --yp-btn-hover-bg: color-mix(in srgb, var(--yp-btn-custom) 12%, transparent);
+  --yp-btn-hover-border: var(--yp-btn-custom);
+}
+
+.yp-btn--custom-color.yp-btn--text,
+.yp-btn--custom-color.yp-btn--link {
+  --yp-btn-border: transparent;
+  --yp-btn-hover-border: transparent;
+}
+
+.yp-btn--icon-right {
+  flex-direction: row-reverse;
+}
+
+/* Ghost */
+.yp-btn--ghost {
+  --yp-btn-bg: transparent;
+  --yp-btn-hover-bg: rgba(255, 255, 255, 0.08);
+  --yp-btn-active-bg: rgba(255, 255, 255, 0.14);
+  --yp-btn-color: var(--yp-color-text-inverse);
+  --yp-btn-border: var(--yp-color-text-inverse);
+  --yp-btn-hover-color: var(--yp-color-text-inverse);
+  --yp-btn-hover-border: var(--yp-color-text-inverse);
+  --yp-btn-active-color: var(--yp-color-text-inverse);
+  --yp-btn-active-border: var(--yp-color-text-inverse);
+}
+
+.yp-btn--ghost.yp-btn--primary {
+  --yp-btn-color: var(--yp-color-primary-hover);
+  --yp-btn-border: var(--yp-color-primary-hover);
+  --yp-btn-hover-color: var(--yp-color-primary-hover);
+  --yp-btn-hover-border: var(--yp-color-primary-hover);
+}
+
+.yp-btn--ghost.yp-btn--success {
+  --yp-btn-color: var(--yp-color-success-hover);
+  --yp-btn-border: var(--yp-color-success-hover);
+  --yp-btn-hover-color: var(--yp-color-success-hover);
+  --yp-btn-hover-border: var(--yp-color-success-hover);
+}
+
+.yp-btn--ghost.yp-btn--warning {
+  --yp-btn-color: var(--yp-color-warning-hover);
+  --yp-btn-border: var(--yp-color-warning-hover);
+  --yp-btn-hover-color: var(--yp-color-warning-hover);
+  --yp-btn-hover-border: var(--yp-color-warning-hover);
+}
+
+.yp-btn--ghost.yp-btn--danger {
+  --yp-btn-color: var(--yp-color-danger-hover);
+  --yp-btn-border: var(--yp-color-danger-hover);
+  --yp-btn-hover-color: var(--yp-color-danger-hover);
+  --yp-btn-hover-border: var(--yp-color-danger-hover);
+}
+
+.yp-btn--ghost.yp-btn--text {
+  --yp-btn-border: transparent;
+  --yp-btn-hover-border: transparent;
+}
+
+/* Shape */
+.yp-btn--round {
+  border-radius: var(--yp-radius-full);
+}
+
+.yp-btn--square,
+.yp-btn--circle {
+  width: var(--yp-control-height-md);
+  padding: 0;
+}
+
+.yp-btn--circle {
+  border-radius: var(--yp-radius-full);
+}
+
+.yp-btn--square.yp-btn--sm,
+.yp-btn--circle.yp-btn--sm {
+  width: var(--yp-control-height-sm);
+}
+
+.yp-btn--square.yp-btn--lg,
+.yp-btn--circle.yp-btn--lg {
+  width: var(--yp-control-height-lg);
+}
+
+/* Size */
+.yp-btn--sm {
+  height: var(--yp-control-height-sm);
+  padding: 0 8px;
+  font-size: var(--yp-font-size-xs);
+}
+
+.yp-btn--lg {
+  height: var(--yp-control-height-lg);
+  padding: 0 18px;
+  font-size: var(--yp-font-size-lg);
+}
+
+.yp-btn--block {
+  display: flex;
+  width: 100%;
+}
+
+.yp-btn--loading {
+  pointer-events: none;
+  opacity: 0.75;
+}
+
+.yp-btn__icon,
+.yp-btn__suffix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.yp-btn__icon > svg,
+.yp-btn__suffix > svg {
+  width: 1em;
+  height: 1em;
+}
+
+.yp-btn__loading {
+  width: 1em;
+  height: 1em;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: yp-btn-spin 0.7s linear infinite;
+  flex-shrink: 0;
+}
+
+@keyframes yp-btn-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}

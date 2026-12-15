@@ -1,0 +1,171 @@
+import type { ApiRow } from "../button/api";
+
+export const paginationPropRows: ApiRow[] = [
+  {
+    name: "current / page / v-model / v-model:current / v-model:page",
+    type: "number",
+    defaultValue: "1",
+    description: "当前页",
+    version: "0.1.0",
+  },
+  {
+    name: "pageSize / v-model:pageSize",
+    type: "number",
+    defaultValue: "10",
+    description: "每页条数",
+    version: "0.1.0",
+  },
+  {
+    name: "total / itemCount",
+    type: "number",
+    defaultValue: "0",
+    description: "总条数",
+    version: "0.1.0",
+  },
+  {
+    name: "pageCount",
+    type: "number",
+    defaultValue: "—",
+    description: "总页数（优先于 total）",
+    version: "0.1.0",
+  },
+  {
+    name: "showSizeChanger / showPageSize / showSizePicker",
+    type: "boolean",
+    defaultValue: "false",
+    description: "显示每页条数选择",
+    version: "0.1.0",
+  },
+  {
+    name: "pageSizeOptions / pageSizes",
+    type: "number[]",
+    defaultValue: "[10,20,50,100]",
+    description: "可选 pageSize",
+    version: "0.1.0",
+  },
+  {
+    name: "showQuickJumper / showJumper",
+    type: "boolean",
+    defaultValue: "false",
+    description: "快速跳转",
+    version: "0.1.0",
+  },
+  {
+    name: "showTotal / totalContent",
+    type: "boolean",
+    defaultValue: "false",
+    description: "显示总数",
+    version: "0.1.0",
+  },
+  {
+    name: "simple / theme=simple",
+    type: "boolean | default | simple",
+    defaultValue: "false",
+    description: "简洁模式",
+    version: "0.1.0",
+  },
+  {
+    name: "size",
+    type: "sm | md | lg | small | medium | large",
+    defaultValue: "md",
+    description: "尺寸",
+    version: "0.1.0",
+  },
+  {
+    name: "background",
+    type: "boolean",
+    defaultValue: "false",
+    description: "页码带底色",
+    version: "0.1.0",
+  },
+  {
+    name: "hideOnSinglePage",
+    type: "boolean",
+    defaultValue: "false",
+    description: "仅一页时隐藏",
+    version: "0.1.0",
+  },
+  {
+    name: "pagerCount / pageSlot / maxPageBtn / foldedMaxPageBtn",
+    type: "number",
+    defaultValue: "7",
+    description: "页码按钮数；showLessItems≈5",
+    version: "0.1.0",
+  },
+  {
+    name: "showLessItems",
+    type: "boolean",
+    defaultValue: "false",
+    description: "更少页码按钮（≈5）",
+    version: "0.1.0",
+  },
+  {
+    name: "prevText / nextText",
+    type: "string",
+    defaultValue: "‹ / ›",
+    description: "上一页/下一页文案",
+    version: "0.1.0",
+  },
+  {
+    name: "showPreviousAndNextBtn / showPrevNext",
+    type: "boolean",
+    defaultValue: "true",
+    description: "是否显示上一页/下一页",
+    version: "0.1.0",
+  },
+  {
+    name: "disabled",
+    type: "boolean",
+    defaultValue: "false",
+    description: "禁用",
+    version: "0.1.0",
+  },
+];
+
+export const paginationSlotRows: ApiRow[] = [
+  {
+    name: "total",
+    type: "{ total, range }",
+    defaultValue: "—",
+    description: "自定义总数文案",
+    version: "0.1.0",
+  },
+];
+
+export const paginationEventRows: ApiRow[] = [
+  {
+    name: "change / onChange",
+    type: "(page, pageSize) => void",
+    defaultValue: "—",
+    description: "页码或 pageSize 变化",
+    version: "0.1.0",
+  },
+  {
+    name: "showSizeChange / onShowSizeChange",
+    type: "(page, pageSize) => void",
+    defaultValue: "—",
+    description: "pageSize 变化",
+    version: "0.1.0",
+  },
+  {
+    name: "page-size-change / onPageSizeChange",
+    type: "(size) => void",
+    defaultValue: "—",
+    description: "仅 pageSize 变化",
+    version: "0.1.0",
+  },
+  {
+    name: "update:current / update:page / update:modelValue",
+    type: "(page) => void",
+    defaultValue: "—",
+    description: "当前页 v-model",
+    version: "0.1.0",
+  },
+  {
+    name: "update:pageSize",
+    type: "(size) => void",
+    defaultValue: "—",
+    description: "pageSize v-model",
+    version: "0.1.0",
+  },
+];

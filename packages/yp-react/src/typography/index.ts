@@ -1,0 +1,5 @@
+export { Typography, type TypographyProps } from './Typography'
+export { Title, type TitleProps } from './Title'
+export { Text, type TextProps } from './Text'
+export { Paragraph, type ParagraphProps } from './Paragraph'
+export { Link, type LinkProps } from './Link'

@@ -1,0 +1,83 @@
+---
+description: 跨框架公共组件库开发规范 (Vue2/Vue3/React)
+globs: ["packages/**/*.{ts,tsx,js,vue,css,less,scss}"]
+---
+
+# 项目概况
+- Monorepo: pnpm workspace + turbo
+- 目标框架：Vue2 (yc-vue2)、Vue3 (yc-vue3)、React (yc-react)
+- 共享层：yc-tokens（设计令牌）、yc-theme（主题）、yc-shared（工具/类型）
+- 构建：tsup / vite / vue-tsc，按包独立配置
+
+# 核心原则
+- **一份设计，三份实现**：视觉与交互由 yc-tokens + yc-theme 统一定义，各框架包只负责"翻译"成对应语法
+- **禁止硬编码**：颜色、间距、圆角、字体、阴影全部走 yc-tokens CSS 变量或 JS token
+- **样式隔离**：每个组件样式作用域隔离，消费方通过 `import '@your-scope/ui/styles.css'` 引入
+
+# 跨框架统一约束
+
+## 组件 API 设计
+- 每个组件必须提供：props 类型定义 + 事件/回调定义 + slot/children 说明
+- 命名风格：PascalCase 组件名，kebab-case / camelCase 按框架惯例
+- 必须支持：受控/非受控模式、disabled、loading、size 变体（sm/md/lg）、暗色模式
+- 状态覆盖：default / hover / active / disabled / loading / empty / error / dark
+
+## 样式规范
+- 使用 Tailwind CSS（通过 yc-theme 注入 token）或 CSS Variables + BEM
+- 颜色只引用 `var(--yc-{token})`，禁止 hex/rgb 硬编码
+- 暗色模式：通过 `[data-theme="dark"]` 或 `.dark` 选择器切换 CSS 变量
+- 动效：150ms ease-out，支持 `prefers-reduced-motion`
+- 焦点管理：所有交互元素必须有 `:focus-visible` 样式
+
+## 共享层使用规则
+- `yc-tokens`：所有颜色/间距/字号/圆角/阴影的 source of truth
+- `yc-theme`：Tailwind preset / CSS 变量注入 / 暗色主题定义
+- `yc-shared`：跨框架工具函数（cn 合并、类型定义、a11y 工具）
+- 各框架包通过 `workspace:*` 依赖共享层，禁止跨框架包互相依赖
+
+## 文件结构（每个组件）
+packages/yc-{framework}/src/components/{ComponentName}/
+├─ index.ts # 导出入口
+├─ {ComponentName}.{vue|tsx} # 组件实现
+├─ {ComponentName}.css # 组件样式（或用 Tailwind）
+├─ {ComponentName}.types.ts # 类型定义
+├─ {ComponentName}.stories.ts # Storybook
+└─ tests/
+   └─ {ComponentName}.test.[ts|tsx] # 单元测试
+
+## 生成前必做
+1. 检查 yc-react / yc-vue2 / yc-vue3 是否已有同类型组件
+2. 确认 yc-tokens 中是否有对应 token，没有则先提议新增
+3. 先给 2~3 个视觉与交互方案（不写代码），选完再实现
+4. 三框架 API 对齐检查：props 名、事件名、slot 名保持一致语义
+
+## 禁止事项
+- 禁止在组件包中直接 import 其他框架的实现
+- 禁止写死断点/颜色值/字体大小
+- 禁止忽略 a11y（ARIA 属性、键盘操作、焦点管理）
+- 禁止构建产物中包含未 tree-shake 的框架运行时
+
+## 各框架实现规范
+
+### React (yc-react)
+- 函数组件 + forwardRef + generic props
+- 变体：class-variance-authority (cva)
+- className 合并：clsx + tailwind-merge
+- 复杂交互：Radix UI 原语（dialog, dropdown, tooltip, popover）
+- 事件：onXxx 命名，返回标准 Event
+- 导出：named export + default export
+
+### Vue3 (yc-vue3)
+- `<script setup lang="ts">` + `defineProps` + `defineEmits`
+- 模板中使用 `class="..."` 绑定，支持 `$attrs` 透传
+- 变体：composables 返回 class 字符串
+- 事件：defineEmits 严格类型化
+- 插槽：具名插槽 + 作用域插槽
+- 导出：支持 `app.use()` 全局注册 + 按需导入
+
+### Vue2 (yc-vue2)
+- Options API + TS (`vue-property-decorator` 或 `defineComponent`)
+- 不使用 `<script setup>`（Vue2 不支持）
+- 样式：scoped CSS + CSS Variables
+- 事件：`this.$emit` + `.sync` 修饰符或 `v-model` 兼容
+- 注意 Vue2 响应式限制：避免 Proxy-only API

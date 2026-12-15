@@ -1,0 +1,2 @@
+export { Collapse, CollapsePanel, type CollapseProps, type CollapsePanelProps } from './Collapse'
+export { default } from './Collapse'

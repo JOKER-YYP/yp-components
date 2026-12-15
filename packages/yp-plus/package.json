@@ -1,0 +1,44 @@
+{
+  "name": "yp-plus",
+  "version": "0.1.0",
+  "description": "YP UI for Vue 3 (Element Plus style install)",
+  "license": "MIT",
+  "main": "./dist/yp-plus.umd.js",
+  "module": "./dist/yp-plus.es.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/yp-plus.es.js",
+      "require": "./dist/yp-plus.umd.js"
+    },
+    "./dist/index.css": "./dist/yp-plus.css",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "vite build && node ./scripts/copy-dts.mjs",
+    "clean": "rimraf dist",
+    "typecheck": "vue-tsc -p tsconfig.json --noEmit"
+  },
+  "peerDependencies": {
+    "vue": "^3.4.0"
+  },
+  "dependencies": {
+    "yp-shared": "workspace:^",
+    "yp-theme": "workspace:^"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.1",
+    "rimraf": "^6.0.1",
+    "typescript": "^5.7.2",
+    "vite": "^5.4.11",
+    "vue": "^3.5.13",
+    "vue-tsc": "^2.1.10"
+  }
+}

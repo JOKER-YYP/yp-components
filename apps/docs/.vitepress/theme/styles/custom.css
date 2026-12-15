@@ -1,0 +1,1214 @@
+:root {
+  --vp-c-brand-1: #1a66ff;
+  --vp-c-brand-2: #3d7fff;
+  --vp-c-brand-3: #0f4fd1;
+  --vp-c-brand-soft: rgba(26, 102, 255, 0.12);
+  /* ??????????????? Naive UI ????????? */
+  --vp-layout-max-width: 100%;
+  --yp-demo-border: #e2e8f0;
+  --yp-demo-bg: #ffffff;
+  --yp-demo-code-bg: #f4f6f8;
+  --yp-demo-text: #141a22;
+  --yp-demo-muted: #5c6778;
+  --yp-demo-radius: 6px;
+}
+
+/* ??????????????? */
+.VPDoc .container {
+  max-width: 100% !important;
+}
+
+.VPDoc .content {
+  max-width: 100% !important;
+  padding: 0 32px 96px !important;
+}
+
+.VPDoc .content-container {
+  max-width: 100% !important;
+  margin: 0 !important;
+}
+
+@media (min-width: 960px) {
+  .VPDoc:not(.has-sidebar) .content {
+    max-width: 100% !important;
+  }
+
+  .VPDoc.has-aside .content-container {
+    max-width: 100% !important;
+  }
+
+  .VPDoc .aside {
+    width: 184px;
+    padding-left: 20px;
+  }
+
+  .VPDoc .aside-container,
+  .VPDoc .aside-content {
+    width: 168px;
+  }
+}
+
+@media (min-width: 1280px) {
+  .VPSidebar {
+    padding-left: 24px;
+  }
+
+  .VPContent.has-sidebar {
+    padding-left: var(--vp-sidebar-width) !important;
+    padding-right: 0 !important;
+  }
+}
+
+.dark {
+  --yp-demo-border: #414243;
+  --yp-demo-bg: #1a1a1a;
+  --yp-demo-code-bg: #161618;
+  --yp-demo-text: rgba(255, 255, 255, 0.86);
+  --yp-demo-muted: rgba(255, 255, 255, 0.55);
+}
+
+.vp-doc h1 {
+  margin-bottom: 0.4rem;
+}
+
+.vp-doc .demo-intro {
+  margin: 0 0 2rem;
+  color: var(--yp-demo-muted);
+  font-size: 15px;
+}
+
+.demo-block {
+  margin: 0 0 28px;
+}
+
+.demo-block__meta {
+  margin-bottom: 12px;
+}
+
+.demo-block__title {
+  margin: 0 0 6px !important;
+  font-size: 18px !important;
+  font-weight: 600;
+  border: 0 !important;
+  color: var(--yp-demo-text);
+}
+
+.demo-block__desc {
+  margin: 0;
+  color: var(--yp-demo-muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.demo-block__source {
+  border: 1px solid var(--yp-demo-border);
+  border-radius: var(--yp-demo-radius);
+  background: var(--yp-demo-bg);
+  /* ??? Select/Cascader ?????????????????*/
+  overflow: visible;
+}
+
+.demo-block__example {
+  padding: 24px;
+  width: 100%;
+  box-sizing: border-box;
+  overflow: visible;
+  /* ????????????????????? .demo-row ??? flex */
+}
+
+.demo-block__example > * {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.demo-block__example .demo-col {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  width: 100%;
+}
+
+.demo-block__example .demo-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+  width: 100%;
+}
+
+/* Layout ????????TDesign layout-base??rand-color-4/5/6 ???????????YP ?????
+ * ??€?https://tdesign.tencent.com/vue/components/layout
+ */
+.layout-demo {
+  width: 100%;
+}
+
+.layout-demo--base .layout-demo__item + .layout-demo__item {
+  margin-top: 24px;
+}
+
+.layout-demo--base {
+  font-weight: 500;
+  font-size: 16px;
+}
+
+.layout-demo--base .yp-layout-header {
+  text-align: center;
+  color: #fff;
+  background-color: color-mix(in srgb, var(--yp-color-primary, #1a66ff) 42%, #fff);
+  font-size: 16px;
+  height: 64px;
+  line-height: 64px;
+  padding: 0;
+  justify-content: center;
+}
+
+.layout-demo--base .yp-layout-sider,
+.layout-demo--base .yp-layout-sider--dark {
+  background-color: color-mix(in srgb, var(--yp-color-primary, #1a66ff) 78%, #0a1f4d);
+  color: #fff;
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.layout-demo--base .yp-layout-sider .yp-layout-sider__children {
+  width: 100%;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout-demo--base .yp-layout-content {
+  text-align: center;
+  color: #fff;
+  background: color-mix(in srgb, var(--yp-color-primary, #1a66ff) 62%, #fff);
+  height: 100px;
+  min-height: 100px;
+  font-size: 16px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.layout-demo--base .yp-layout-footer {
+  min-height: 46px;
+  text-align: center;
+  color: #fff;
+  background: color-mix(in srgb, var(--yp-color-primary, #1a66ff) 42%, #fff);
+  font-size: 16px;
+  justify-content: center;
+  line-height: 46px;
+  padding: 0;
+}
+
+/* Layout ???????????? TDesign ???/????????? */
+.layout-demo--app {
+  width: 100%;
+  border: 1px solid var(--yp-demo-border, #e2e8f0);
+  overflow: hidden;
+  background: var(--yp-color-fill-secondary, #f3f3f3);
+}
+
+.layout-demo--app .app-header.yp-layout-header {
+  background: #fff;
+  color: var(--yp-demo-text, #141a22);
+  padding: 0;
+  border-bottom: 1px solid var(--yp-demo-border, #e7e7e7);
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+  display: flex;
+  align-items: center;
+}
+
+.layout-demo--app .app-header__bar {
+  width: 100%;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  padding: 0 24px 0 16px;
+  box-sizing: border-box;
+}
+
+.layout-demo--app .app-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+  height: 32px;
+  color: var(--yp-demo-text, #141a22);
+  font-weight: 600;
+  font-size: 16px;
+  line-height: 1;
+}
+
+.layout-demo--app .app-logo--sider {
+  height: 64px;
+  padding: 0 16px;
+  box-sizing: border-box;
+}
+
+.layout-demo--app .app-logo--sider.is-collapsed {
+  justify-content: center;
+  padding: 0;
+}
+
+.layout-demo--app .app-logo__mark {
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+  background:
+    linear-gradient(135deg, var(--yp-color-primary, #1a66ff) 0%, #00a89d 100%);
+  flex-shrink: 0;
+}
+
+.layout-demo--app .app-logo__text {
+  white-space: nowrap;
+}
+
+/* ??? VitePress .vp-doc ul ??? padding-left?????Upload ?????? */
+.vp-doc .yp-upload__list,
+.vp-doc ul.yp-upload__list,
+.demo-block .yp-upload__list {
+  margin-left: 0 !important;
+  margin-top: 2px !important;
+  margin-bottom: 0 !important;
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  list-style: none !important;
+}
+
+.vp-doc .yp-upload__list > li,
+.demo-block .yp-upload__list > li {
+  list-style: none !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+
+.vp-doc .yp-upload__list > li::marker,
+.demo-block .yp-upload__list > li::marker {
+  content: none !important;
+  display: none !important;
+}
+
+/* ??? VitePress .vp-doc ul/li ?????????????????margin */
+.vp-doc .layout-demo--app .app-head-menu.yp-menu,
+.vp-doc .layout-demo--app .app-head-menu.yp-menu--horizontal,
+.layout-demo--app .app-head-menu.yp-menu,
+.layout-demo--app .app-head-menu.yp-menu--horizontal {
+  flex: 1;
+  min-width: 0;
+  width: auto !important;
+  height: auto;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  display: flex !important;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 4px;
+  list-style: none !important;
+}
+
+.vp-doc .layout-demo--app .app-head-menu > li,
+.layout-demo--app .app-head-menu > li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex;
+  align-items: center;
+}
+
+.vp-doc .layout-demo--app .app-head-menu > li + li,
+.layout-demo--app .app-head-menu > li + li {
+  margin-top: 0 !important;
+}
+
+.layout-demo--app .app-head-menu > li::marker,
+.layout-demo--app .app-head-menu > li::before {
+  content: none !important;
+  display: none !important;
+}
+
+.layout-demo--app .app-head-menu .yp-menu__item {
+  height: 32px;
+  padding: 0 12px;
+  font-size: 14px;
+  line-height: 32px;
+  border-radius: 3px;
+  white-space: nowrap;
+}
+
+.layout-demo--app .app-ops {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: auto;
+  flex-shrink: 0;
+  height: 32px;
+}
+
+.layout-demo--app .app-ops__btn {
+  appearance: none;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: var(--yp-demo-muted, #5c6778);
+  cursor: pointer;
+  font-size: 16px;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.layout-demo--app .app-ops__btn:hover {
+  background: color-mix(in srgb, var(--yp-color-primary, #1a66ff) 8%, transparent);
+  color: var(--yp-color-primary, #1a66ff);
+}
+
+.layout-demo--app .app-sider.yp-layout-sider,
+.layout-demo--app .app-sider.yp-layout-sider--light {
+  background: #fff;
+  color: var(--yp-demo-text, #141a22);
+}
+
+.layout-demo--app .app-sider .yp-layout-sider__children {
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.vp-doc .layout-demo--app .app-side-menu.yp-menu,
+.layout-demo--app .app-side-menu.yp-menu {
+  width: 100% !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 8px !important;
+  box-sizing: border-box;
+  list-style: none !important;
+}
+
+.vp-doc .layout-demo--app .app-side-menu > li,
+.layout-demo--app .app-side-menu > li {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.vp-doc .layout-demo--app .app-side-menu > li + li,
+.layout-demo--app .app-side-menu > li + li {
+  margin-top: 0 !important;
+}
+
+.layout-demo--app .app-side-menu > li::marker,
+.layout-demo--app .app-side-menu > li::before {
+  content: none !important;
+  display: none !important;
+}
+
+.layout-demo--app .app-side-menu .yp-menu__item {
+  padding: 10px 12px;
+  font-size: 14px;
+  margin-bottom: 2px;
+}
+
+.layout-demo--app .app-content.yp-layout-content {
+  height: 360px;
+  min-height: 360px;
+  padding: 24px 24px 0;
+  background: var(--yp-color-fill-secondary, #f3f3f3);
+  color: var(--yp-demo-muted, #5c6778);
+  display: block;
+  text-align: center;
+}
+
+.layout-demo--app .app-content__panel {
+  background: #fff;
+  height: 100%;
+  min-height: 240px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: auto;
+  word-wrap: break-word;
+  color: var(--yp-demo-text, #141a22);
+  font-size: 14px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.03);
+}
+
+.layout-demo--app .app-footer.yp-layout-footer {
+  min-height: 46px;
+  padding: 16px 24px;
+  text-align: center;
+  justify-content: center;
+  color: var(--yp-color-text-placeholder, #9aa3b2);
+  background: var(--yp-color-fill-secondary, #f3f3f3);
+  border: 0;
+  font-size: 12px;
+}
+
+/* ???????????TDesign ???????????? YP ?????*/
+.grid-demo {
+  width: 100%;
+}
+
+.grid-demo__label {
+  display: block;
+  margin: 12px 0 8px;
+  color: var(--yp-demo-muted);
+  font-size: 13px;
+}
+
+.grid-demo__label:first-child {
+  margin-top: 0;
+}
+
+.grid-demo .yp-col > div {
+  min-height: 40px;
+  margin-top: 8px;
+  margin-bottom: 8px;
+  background: var(--yp-color-primary, #1a66ff);
+  color: #fff;
+  text-align: center;
+  line-height: 40px;
+  font-size: 14px;
+  box-sizing: border-box;
+}
+
+.grid-demo .yp-col:nth-of-type(2n) > div {
+  background: color-mix(in srgb, var(--yp-color-primary, #1a66ff) 52%, #fff);
+}
+
+/* ??????????????? */
+.grid-demo .yp-col > .grid-cell--tall {
+  min-height: 80px;
+  line-height: 80px;
+}
+
+.grid-demo .align-box {
+  background: var(--yp-color-fill-secondary, #f3f3f3);
+  padding: 8px 0;
+  margin-bottom: 8px;
+  border-radius: 3px;
+}
+
+.demo-block__control {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--yp-demo-border);
+  background: color-mix(in srgb, var(--yp-demo-bg) 92%, var(--yp-demo-border));
+}
+
+.demo-block__tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 2px;
+  border-radius: 6px;
+  background: color-mix(in srgb, var(--yp-demo-border) 35%, transparent);
+}
+
+.demo-block__tab {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--yp-demo-muted);
+  font-size: 12px;
+  line-height: 1;
+  padding: 6px 10px;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.demo-block__tab.is-active {
+  color: var(--vp-c-brand-1);
+  background: var(--yp-demo-bg);
+  font-weight: 600;
+}
+
+.demo-block__actions {
+  display: inline-flex;
+  gap: 8px;
+  margin-left: auto;
+}
+
+.demo-block__action {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--yp-demo-muted);
+  font-size: 13px;
+  line-height: 1;
+  padding: 6px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.demo-block__action:hover {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.demo-block__action--primary {
+  color: var(--yp-demo-text);
+}
+
+.demo-block__chevron {
+  display: inline-block;
+  transition: transform 0.2s ease;
+  font-size: 11px;
+}
+
+.demo-block__chevron.is-open {
+  transform: rotate(180deg);
+}
+
+.demo-block__code {
+  border-top: 1px solid var(--yp-demo-border);
+  background: var(--yp-demo-code-bg);
+}
+
+.demo-block__code pre {
+  margin: 0;
+  padding: 16px 20px;
+  overflow: auto;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--yp-demo-text);
+}
+
+.demo-block__code code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono',
+    'Courier New', monospace;
+  background: transparent;
+  padding: 0;
+}
+
+.vp-doc table.api-table {
+  display: table;
+  width: 100%;
+  font-size: 14px;
+}
+
+.vp-doc table.api-table th,
+.vp-doc table.api-table td {
+  border-color: var(--yp-demo-border);
+}
+
+.vp-doc table.api-table code {
+  font-size: 12px;
+}
+
+@media (max-width: 768px) {
+  .demo-block__control {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .demo-block__actions {
+    margin-left: 0;
+    justify-content: flex-end;
+  }
+}
+
+/* TDesign-like doc tabs */
+.doc-tabs {
+  display: flex;
+  gap: 0;
+  margin: 0 0 24px;
+  border-bottom: 1px solid var(--yp-demo-border);
+}
+
+.doc-tabs__item {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--yp-demo-muted);
+  font-size: 15px;
+  padding: 10px 18px;
+  cursor: pointer;
+  position: relative;
+}
+
+.doc-tabs__item.is-active {
+  color: var(--vp-c-brand-1);
+  font-weight: 600;
+}
+
+.doc-tabs__item.is-active::after {
+  content: '';
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: -1px;
+  height: 2px;
+  background: var(--vp-c-brand-1);
+}
+
+/* Playground */
+.playground {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 280px;
+  gap: 0;
+  margin: 0 0 36px;
+  border: 1px solid var(--yp-demo-border);
+  border-radius: var(--yp-demo-radius);
+  overflow: hidden;
+  background: var(--yp-demo-bg);
+}
+
+.playground.is-ghost-scene .playground__stage {
+  background: linear-gradient(135deg, #1a66ff 0%, #0f4fd1 48%, #00a89d 100%);
+}
+
+.playground__preview {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  border-right: 1px solid var(--yp-demo-border);
+}
+
+.playground__tag {
+  display: inline-flex;
+  align-self: flex-start;
+  margin: 12px 0 0 16px;
+  padding: 2px 8px;
+  border-radius: 4px;
+  background: var(--yp-demo-code-bg);
+  color: var(--yp-demo-muted);
+  font-size: 12px;
+  font-family: var(--yp-font-mono, ui-monospace, monospace);
+}
+
+.playground__stage {
+  flex: 1;
+  min-height: 180px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 24px;
+}
+
+.playground__codebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 12px;
+  border-top: 1px solid var(--yp-demo-border);
+  background: color-mix(in srgb, var(--yp-demo-bg) 92%, var(--yp-demo-border));
+}
+
+.playground__frameworks {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.playground__fw,
+.playground__copy {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: var(--yp-demo-muted);
+  font-size: 12px;
+  padding: 5px 8px;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.playground__fw.is-active,
+.playground__copy:hover,
+.playground__fw:hover {
+  color: var(--vp-c-brand-1);
+  background: var(--vp-c-brand-soft);
+}
+
+.playground__code {
+  margin: 0;
+  padding: 14px 16px;
+  border-top: 1px solid var(--yp-demo-border);
+  background: var(--yp-demo-code-bg);
+  max-height: 180px;
+  overflow: auto;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--yp-demo-text);
+}
+
+.playground__code code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  background: transparent;
+  padding: 0;
+}
+
+.playground__config {
+  padding: 16px;
+  background: var(--yp-demo-bg);
+}
+
+.playground__config-title {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--yp-demo-text);
+}
+
+.playground__bulb {
+  color: var(--vp-c-brand-1);
+}
+
+.playground__switch,
+.playground__field {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 13px;
+  color: var(--yp-demo-text);
+}
+
+.playground__switch input {
+  width: 36px;
+  height: 20px;
+  accent-color: var(--vp-c-brand-1);
+}
+
+.playground__field select {
+  min-width: 128px;
+  height: 28px;
+  border: 1px solid var(--yp-demo-border);
+  border-radius: 4px;
+  background: var(--yp-demo-bg);
+  color: var(--yp-demo-text);
+  padding: 0 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 960px) {
+  .playground {
+    grid-template-columns: 1fr;
+  }
+
+  .playground__preview {
+    border-right: 0;
+    border-bottom: 1px solid var(--yp-demo-border);
+  }
+}
+
+/* ========== YpTable??? VitePress .vp-doc ??? table ?? ========== */
+.vp-doc .yp-table,
+.demo-block .yp-table,
+.component-doc .yp-table {
+  --yp-table-border-color: rgb(239, 239, 245);
+  --yp-table-header-bg: rgb(250, 250, 252);
+  --yp-table-header-color: rgb(31, 34, 37);
+  --yp-table-text: rgb(51, 54, 57);
+  --yp-table-bg: #fff;
+  --yp-table-row-hover-bg: rgba(0, 0, 100, 0.03);
+  --yp-table-row-stripe-bg: rgba(0, 0, 100, 0.02);
+  --yp-table-padding-y: 12px;
+  --yp-table-padding-x: 12px;
+  --yp-table-font-size: 14px;
+}
+
+.vp-doc .yp-table table,
+.demo-block .yp-table table,
+.component-doc .yp-table table {
+  display: table !important;
+  width: 100% !important;
+  min-width: 100% !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border-collapse: separate !important;
+  border-spacing: 0 !important;
+  background: var(--yp-table-bg, #fff) !important;
+}
+
+.vp-doc .yp-table tbody,
+.vp-doc .yp-table tfoot,
+.demo-block .yp-table tbody,
+.demo-block .yp-table tfoot,
+.component-doc .yp-table tbody,
+.component-doc .yp-table tfoot {
+  display: table-row-group !important;
+}
+
+.vp-doc .yp-table thead,
+.demo-block .yp-table thead,
+.component-doc .yp-table thead {
+  display: table-header-group !important;
+}
+
+.vp-doc .yp-table tr,
+.demo-block .yp-table tr,
+.component-doc .yp-table tr {
+  display: table-row !important;
+  background-color: transparent !important;
+  border: 0 !important;
+  border-top: 0 !important;
+}
+
+.vp-doc .yp-table tr:nth-child(2n),
+.demo-block .yp-table tr:nth-child(2n),
+.component-doc .yp-table tr:nth-child(2n) {
+  background-color: transparent !important;
+}
+
+/* Descriptions??? VitePress ???????????????? */
+.vp-doc .yp-descriptions__table,
+.demo-block .yp-descriptions__table,
+.component-doc .yp-descriptions__table {
+  display: table !important;
+  width: 100% !important;
+  margin: 0 !important;
+  overflow: visible !important;
+  border-collapse: collapse !important;
+}
+
+.vp-doc .yp-descriptions__table tr,
+.demo-block .yp-descriptions__table tr,
+.component-doc .yp-descriptions__table tr,
+.vp-doc .yp-descriptions__table tr:nth-child(2n),
+.demo-block .yp-descriptions__table tr:nth-child(2n),
+.component-doc .yp-descriptions__table tr:nth-child(2n) {
+  background-color: transparent !important;
+}
+
+.vp-doc .yp-descriptions__table th,
+.vp-doc .yp-descriptions__table td,
+.demo-block .yp-descriptions__table th,
+.demo-block .yp-descriptions__table td,
+.component-doc .yp-descriptions__table th,
+.component-doc .yp-descriptions__table td {
+  display: table-cell !important;
+}
+
+/* ?????? VitePress ?? table ??? th ?? */
+.vp-doc .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table tr,
+.demo-block .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table tr,
+.component-doc .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table tr {
+  border-top: 0 !important;
+  background-color: transparent !important;
+}
+
+.vp-doc .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table th,
+.vp-doc .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table td,
+.demo-block .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table th,
+.demo-block .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table td,
+.component-doc .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table th,
+.component-doc .yp-descriptions:not(.yp-descriptions--bordered) .yp-descriptions__table td {
+  border: 0 !important;
+  background-color: transparent !important;
+}
+
+/* ??? */
+.vp-doc .yp-descriptions--bordered .yp-descriptions__table th,
+.vp-doc .yp-descriptions--bordered .yp-descriptions__table td,
+.demo-block .yp-descriptions--bordered .yp-descriptions__table th,
+.demo-block .yp-descriptions--bordered .yp-descriptions__table td,
+.component-doc .yp-descriptions--bordered .yp-descriptions__table th,
+.component-doc .yp-descriptions--bordered .yp-descriptions__table td {
+  border: 1px solid var(--yp-color-border, #e7e7e7) !important;
+}
+
+.vp-doc .yp-descriptions--bordered .yp-descriptions__value,
+.demo-block .yp-descriptions--bordered .yp-descriptions__value,
+.component-doc .yp-descriptions--bordered .yp-descriptions__value {
+  background-color: var(--yp-color-bg-container, #fff) !important;
+}
+
+/* ???? th ???? */
+.vp-doc .yp-descriptions--bordered th.yp-descriptions__label,
+.demo-block .yp-descriptions--bordered th.yp-descriptions__label,
+.component-doc .yp-descriptions--bordered th.yp-descriptions__label {
+  background-color: var(--yp-color-bg-container-hover, #f3f3f3) !important;
+}
+
+/* itemLayout/layout ??????????????? */
+.vp-doc .yp-descriptions--bordered .yp-descriptions__cell--vertical,
+.demo-block .yp-descriptions--bordered .yp-descriptions__cell--vertical,
+.component-doc .yp-descriptions--bordered .yp-descriptions__cell--vertical {
+  background-color: var(--yp-color-bg-container, #fff) !important;
+}
+
+.vp-doc .yp-descriptions--bordered .yp-descriptions__cell--vertical .yp-descriptions__label,
+.vp-doc .yp-descriptions--bordered .yp-descriptions__cell--vertical .yp-descriptions__value,
+.demo-block .yp-descriptions--bordered .yp-descriptions__cell--vertical .yp-descriptions__label,
+.demo-block .yp-descriptions--bordered .yp-descriptions__cell--vertical .yp-descriptions__value,
+.component-doc .yp-descriptions--bordered .yp-descriptions__cell--vertical .yp-descriptions__label,
+.component-doc .yp-descriptions--bordered .yp-descriptions__cell--vertical .yp-descriptions__value {
+  background-color: transparent !important;
+}
+
+/* ?? VitePress ???????????? Naive single-line */
+.vp-doc .yp-table table th,
+.vp-doc .yp-table table td,
+.demo-block .yp-table table th,
+.demo-block .yp-table table td,
+.component-doc .yp-table table th,
+.component-doc .yp-table table td {
+  display: table-cell !important;
+  border: 0 !important;
+  border-top: 0 !important;
+  border-left: 0 !important;
+  border-right: 0 !important;
+  border-inline-start: 0 !important;
+  border-inline-end: 0 !important;
+  border-bottom: 1px solid var(--yp-table-border-color, rgb(239, 239, 245)) !important;
+  padding: var(--yp-table-padding-y, 12px) var(--yp-table-padding-x, 12px) !important;
+  background-clip: padding-box !important;
+  color: inherit !important;
+  font-size: var(--yp-table-font-size, 14px) !important;
+  line-height: 1.6 !important;
+  text-align: start !important;
+  vertical-align: middle !important;
+  box-shadow: none !important;
+}
+
+.vp-doc .yp-table table thead th,
+.demo-block .yp-table table thead th,
+.component-doc .yp-table table thead th {
+  background-color: var(--yp-table-header-bg, rgb(250, 250, 252)) !important;
+  color: var(--yp-table-header-color, rgb(31, 34, 37)) !important;
+  font-weight: 500 !important;
+}
+
+.vp-doc .yp-table table tbody td,
+.demo-block .yp-table table tbody td,
+.component-doc .yp-table table tbody td {
+  background-color: var(--yp-table-bg, #fff) !important;
+  color: var(--yp-table-text, rgb(51, 54, 57)) !important;
+  font-weight: 400 !important;
+}
+
+.vp-doc .yp-table--sm,
+.demo-block .yp-table--sm,
+.component-doc .yp-table--sm {
+  --yp-table-padding-y: 8px;
+  --yp-table-padding-x: 8px;
+  --yp-table-font-size: 14px;
+}
+
+.vp-doc .yp-table--lg,
+.demo-block .yp-table--lg,
+.component-doc .yp-table--lg {
+  --yp-table-padding-y: 12px;
+  --yp-table-padding-x: 12px;
+  --yp-table-font-size: 15px;
+}
+
+.vp-doc .yp-table--hover tbody > tr:hover > td,
+.demo-block .yp-table--hover tbody > tr:hover > td,
+.component-doc .yp-table--hover tbody > tr:hover > td {
+  background-color: var(--yp-table-row-hover-bg, rgba(0, 0, 100, 0.03)) !important;
+}
+
+.vp-doc .yp-table--stripe .yp-table__row--stripe > td,
+.demo-block .yp-table--stripe .yp-table__row--stripe > td,
+.component-doc .yp-table--stripe .yp-table__row--stripe > td {
+  background-color: var(--yp-table-row-stripe-bg, rgba(0, 0, 100, 0.02)) !important;
+}
+
+.vp-doc .yp-table--bordered .yp-table__container,
+.demo-block .yp-table--bordered .yp-table__container,
+.component-doc .yp-table--bordered .yp-table__container {
+  border: 1px solid var(--yp-table-border-color, rgb(239, 239, 245)) !important;
+  border-radius: 3px !important;
+}
+
+/* ? singleLine=false?multi-line??? 1px ??? */
+.vp-doc .yp-table--multi-line table th,
+.vp-doc .yp-table--multi-line table td,
+.demo-block .yp-table--multi-line table th,
+.demo-block .yp-table--multi-line table td,
+.component-doc .yp-table--multi-line table th,
+.component-doc .yp-table--multi-line table td {
+  border-right: 1px solid var(--yp-table-border-color, rgb(239, 239, 245)) !important;
+}
+
+.vp-doc .yp-table--multi-line table th:last-child,
+.vp-doc .yp-table--multi-line table td:last-child,
+.demo-block .yp-table--multi-line table th:last-child,
+.demo-block .yp-table--multi-line table td:last-child,
+.component-doc .yp-table--multi-line table th:last-child,
+.component-doc .yp-table--multi-line table td:last-child {
+  border-right: 0 !important;
+}
+
+/* ?????????? th/td padding !important ??????? */
+.vp-doc .yp-table table td.yp-table__cell--editing,
+.demo-block .yp-table table td.yp-table__cell--editing,
+.component-doc .yp-table table td.yp-table__cell--editing {
+  padding: 0 !important;
+}
+
+.vp-doc .yp-table__edit-input,
+.demo-block .yp-table__edit-input,
+.component-doc .yp-table__edit-input {
+  display: block !important;
+  width: 100% !important;
+  min-height: calc(var(--yp-table-font-size, 14px) * 1.6 + var(--yp-table-padding-y, 12px) * 2) !important;
+  height: calc(var(--yp-table-font-size, 14px) * 1.6 + var(--yp-table-padding-y, 12px) * 2) !important;
+  margin: 0 !important;
+  padding: 0 var(--yp-table-padding-x, 12px) !important;
+  border: 1px solid var(--yp-color-primary, #1a66ff) !important;
+  border-radius: 0 !important;
+  box-sizing: border-box !important;
+  font-size: var(--yp-table-font-size, 14px) !important;
+  line-height: 1.6 !important;
+  background: #fff !important;
+  color: rgb(51, 54, 57) !important;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--yp-color-primary, #1a66ff) 35%, transparent) !important;
+}
+
+/* ?????????????? sticky */
+.vp-doc .yp-table--sticky table thead th,
+.vp-doc .yp-table--scroll-y table thead th,
+.demo-block .yp-table--sticky table thead th,
+.demo-block .yp-table--scroll-y table thead th,
+.component-doc .yp-table--sticky table thead th,
+.component-doc .yp-table--scroll-y table thead th {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 3 !important;
+  background-color: var(--yp-table-header-bg, rgb(250, 250, 252)) !important;
+}
+
+.vp-doc .yp-table--sticky table thead th.yp-table__cell--fixed-left,
+.vp-doc .yp-table--sticky table thead th.yp-table__cell--fixed-right,
+.demo-block .yp-table--sticky table thead th.yp-table__cell--fixed-left,
+.demo-block .yp-table--sticky table thead th.yp-table__cell--fixed-right {
+  z-index: 4 !important;
+}
+
+/* ???? Teleport ? body????????? */
+.yp-table__filter-panel {
+  background: #fff !important;
+  color: rgb(51, 54, 57) !important;
+  border: 1px solid rgb(239, 239, 245) !important;
+  box-shadow:
+    0 6px 16px 0 rgba(0, 0, 0, 0.08),
+    0 3px 6px -4px rgba(0, 0, 0, 0.12),
+    0 9px 28px 8px rgba(0, 0, 0, 0.05) !important;
+  z-index: 1100 !important;
+}
+
+.yp-table__filter-panel .yp-table__filter-item,
+.yp-table__filter-panel .yp-table__filter-empty,
+.yp-table__filter-panel .yp-table__filter-btn {
+  color: inherit !important;
+  visibility: visible !important;
+  opacity: 1 !important;
+}
+
+.yp-table__filter-panel .yp-table__filter-btn--primary {
+  color: #fff !important;
+  background: var(--yp-color-primary, #1a66ff) !important;
+  border-color: var(--yp-color-primary, #1a66ff) !important;
+}
+
+
+/* Image VitePress img / figure ?? */
+.vp-doc .yp-image,
+.demo-block .yp-image,
+.component-doc .yp-image {
+  margin: 0 !important;
+}
+
+.vp-doc .yp-image img,
+.demo-block .yp-image img,
+.component-doc .yp-image img,
+.vp-doc .yp-image__img,
+.demo-block .yp-image__img,
+.component-doc .yp-image__img {
+  margin: 0 !important;
+  border: 0 !important;
+  border-radius: inherit !important;
+}
+
+/* List VitePress ul/li ?? */
+.vp-doc .yp-list__body,
+.demo-block .yp-list__body,
+.component-doc .yp-list__body {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+.vp-doc .yp-list__body > li,
+.demo-block .yp-list__body > li,
+.component-doc .yp-list__body > li {
+  list-style: none !important;
+  margin: 0 !important;
+}
+
+.vp-doc .yp-list__body > li::marker,
+.demo-block .yp-list__body > li::marker,
+.component-doc .yp-list__body > li::marker {
+  content: none !important;
+}
+
+.vp-doc .yp-list:not(.yp-list--stripe) .yp-list__item:nth-child(2n),
+.demo-block .yp-list:not(.yp-list--stripe) .yp-list__item:nth-child(2n),
+.component-doc .yp-list:not(.yp-list--stripe) .yp-list__item:nth-child(2n) {
+  background-color: transparent !important;
+}
+
+/* Timeline VitePress ul/li */
+.vp-doc .yp-timeline,
+.demo-block .yp-timeline,
+.component-doc .yp-timeline {
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.vp-doc .yp-timeline > li,
+.demo-block .yp-timeline > li,
+.component-doc .yp-timeline > li {
+  list-style: none !important;
+  margin: 0 !important;
+}
+.vp-doc .yp-timeline > li::marker,
+.demo-block .yp-timeline > li::marker,
+.component-doc .yp-timeline > li::marker {
+  content: none !important;
+}
+
+/* Anchor??? VitePress .vp-doc a ????????? */
+.vp-doc .yp-anchor a.yp-anchor__link,
+.demo-block .yp-anchor a.yp-anchor__link,
+.component-doc .yp-anchor a.yp-anchor__link,
+.vp-doc .yp-anchor a.yp-anchor__link:hover,
+.demo-block .yp-anchor a.yp-anchor__link:hover,
+.component-doc .yp-anchor a.yp-anchor__link:hover,
+.vp-doc .yp-anchor a.yp-anchor__link:visited,
+.demo-block .yp-anchor a.yp-anchor__link:visited,
+.component-doc .yp-anchor a.yp-anchor__link:visited {
+  text-decoration: none !important;
+  border-bottom: none !important;
+}

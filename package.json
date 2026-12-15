@@ -1,0 +1,30 @@
+{
+  "name": "my-components",
+  "private": true,
+  "version": "0.1.0",
+  "description": "YP UI component libraries for Vue2 / Vue3 / React",
+  "packageManager": "pnpm@9.15.0",
+  "scripts": {
+    "dev": "pnpm --filter docs dev",
+    "dev:docs": "pnpm --filter docs dev",
+    "dev:vue2": "pnpm --filter playground-vue2 dev",
+    "dev:vue3": "pnpm --filter playground-vue3 dev",
+    "dev:react": "pnpm --filter playground-react dev",
+    "build": "turbo run build",
+    "build:docs": "pnpm --filter docs build",
+    "build:ui": "turbo run build --filter=yp-ui --filter=yp-plus --filter=yp-react",
+    "typecheck": "turbo run typecheck",
+    "clean": "turbo run clean && rimraf node_modules"
+  },
+  "devDependencies": {
+    "@vue/test-utils": "^2.6.0",
+    "happy-dom": "^21.0.4",
+    "rimraf": "^6.0.1",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "ws": "^8.23.0"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

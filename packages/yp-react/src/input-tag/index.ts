@@ -1,0 +1,1 @@
+export { InputTag, type InputTagProps, type InputTagRef } from './InputTag'

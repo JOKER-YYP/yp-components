@@ -1,0 +1,9 @@
+<template>
+  <YpImage
+    src="https://picsum.photos/seed/yp-preview/320/200"
+    alt="可预览"
+    width="200"
+    height="120"
+    preview
+  />
+</template>

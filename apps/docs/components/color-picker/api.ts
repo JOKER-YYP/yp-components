@@ -1,0 +1,133 @@
+import type { ApiRow } from "../button/api";
+
+export const colorPickerPropRows: ApiRow[] = [
+  {
+    name: "modelValue / value",
+    type: "string | null",
+    defaultValue: "—",
+    description: "颜色值",
+    version: "0.1.0",
+  },
+  {
+    name: "showAlpha / enableAlpha / disabledAlpha",
+    type: "boolean",
+    defaultValue: "false",
+    description: "透明通道",
+    version: "0.1.0",
+  },
+  {
+    name: "colorFormat / format",
+    type: `'hex' | 'rgb' | 'hsl' | 'hsv' | ...`,
+    defaultValue: `'hex'`,
+    description: "输出格式",
+    version: "0.1.0",
+  },
+  {
+    name: "modes",
+    type: `Array<'hex' | 'rgb' | 'hsl' | 'hsv'>`,
+    defaultValue: "—",
+    description: "可切换格式列表",
+    version: "0.1.0",
+  },
+  {
+    name: "predefine / swatches / swatchColors / presets",
+    type: "string[] | PresetGroup[]",
+    defaultValue: "—",
+    description: "预设色",
+    version: "0.1.0",
+  },
+  {
+    name: "clearable / allowClear",
+    type: "boolean",
+    defaultValue: "true",
+    description: "可清空",
+    version: "0.1.0",
+  },
+  {
+    name: "showText / showPreview",
+    type: "boolean | (color) => string",
+    defaultValue: "false",
+    description: "触发器文案 / 面板预览",
+    version: "0.1.0",
+  },
+  {
+    name: "actions",
+    type: `Array<'clear' | 'confirm'>`,
+    defaultValue: "[]",
+    description: "底部操作；含 confirm 时需点确定才提交",
+    version: "0.1.0",
+  },
+  {
+    name: "trigger",
+    type: `'click' | 'hover'`,
+    defaultValue: `'click'`,
+    description: "弹出触发方式",
+    version: "0.1.0",
+  },
+  {
+    name: "open / show",
+    type: "boolean",
+    defaultValue: "—",
+    description: "弹出层受控",
+    version: "0.1.0",
+  },
+  {
+    name: "placement",
+    type: "bottomLeft | top | ...",
+    defaultValue: `'bottomLeft'`,
+    description: "弹出位置",
+    version: "0.1.0",
+  },
+  {
+    name: "recentColors",
+    type: "string[] | false | null",
+    defaultValue: "—",
+    description: "最近使用色；false/null 隐藏",
+    version: "0.1.0",
+  },
+  {
+    name: "size / disabled / borderless",
+    type: "—",
+    defaultValue: "—",
+    description: "尺寸、禁用、无边框",
+    version: "0.1.0",
+  },
+];
+
+export const colorPickerEventRows: ApiRow[] = [
+  {
+    name: "update:modelValue / update:value / change",
+    type: "(value: string | null) => void",
+    defaultValue: "—",
+    description: "颜色变化",
+    version: "0.1.0",
+  },
+  {
+    name: "active-change",
+    type: "(value: string) => void",
+    defaultValue: "—",
+    description: "面板内临时色变化",
+    version: "0.1.0",
+  },
+  {
+    name: "change-complete",
+    type: "(value: string) => void",
+    defaultValue: "—",
+    description: "拖拽结束等完成时",
+    version: "0.1.0",
+  },
+  {
+    name: "clear",
+    type: "() => void",
+    defaultValue: "—",
+    description: "点击清空",
+    version: "0.1.0",
+  },
+  {
+    name: "focus / blur",
+    type: "(e) => void",
+    defaultValue: "—",
+    description: "焦点事件",
+    version: "0.1.0",
+  },
+];

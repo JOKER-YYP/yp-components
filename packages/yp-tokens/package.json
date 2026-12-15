@@ -1,0 +1,21 @@
+{
+  "name": "yp-tokens",
+  "version": "0.1.0",
+  "description": "YP design tokens",
+  "license": "MIT",
+  "main": "./dist/tokens.css",
+  "exports": {
+    ".": "./dist/tokens.css",
+    "./tokens.css": "./dist/tokens.css",
+    "./package.json": "./package.json"
+  },
+  "files": ["dist"],
+  "scripts": {
+    "build": "node ./scripts/build.mjs",
+    "clean": "rimraf dist",
+    "typecheck": "node -e \"process.exit(0)\""
+  },
+  "devDependencies": {
+    "rimraf": "^6.0.1"
+  }
+}
