@@ -270,11 +270,11 @@ export const tablePropRows: ApiRow[] = [
     version: "0.1.0",
   },
   {
-    name: "virtual / virtualScroll / virtualized",
+    name: "virtual / virtualTable / virtualScroll / virtualized",
     type: "boolean | TableVirtualConfig",
     defaultValue: "—",
     description:
-      "虚拟滚动。需配合 scroll.y / max-height；threshold 默认 100 行",
+      "虚拟表格。建议配合 scroll.y / max-height / rowHeight；未指定高度时默认 400px；threshold 默认 100 行起生效",
     version: "0.2.0",
   },
   {

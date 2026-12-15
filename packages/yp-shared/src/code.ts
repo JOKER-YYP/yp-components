@@ -29,6 +29,9 @@ export interface CodeCopyableConfig {
   onCopy?: () => void
 }
 
+/** 代码块外观主题 */
+export type CodeTheme = 'light' | 'dark'
+
 export interface CodeBaseProps {
   /** 代码字符串（Naive）；也可用默认插槽 / children */
   code?: string
@@ -80,6 +83,18 @@ export interface CodeBaseProps {
   showHeader?: boolean
   /** false 隐藏；true/缺省随 showHeader；string 自定义标题 */
   header?: boolean | string
+  /**
+   * 外观主题：`light`（默认）/ `dark`（黑底）
+   * @default 'light'
+   */
+  theme?: CodeTheme
+  /** 等价于 theme="dark" */
+  dark?: boolean
+  /**
+   * 块级可编辑（textarea）；行内模式忽略
+   * @default false
+   */
+  editable?: boolean
 }
 
 export function resolveCodeLanguage(
@@ -170,6 +185,21 @@ export function resolveCodeHeaderLabel(
   return resolveCodeLanguage(props) ?? 'code'
 }
 
+export function resolveCodeTheme(
+  props: Pick<CodeBaseProps, 'theme' | 'dark'>,
+): CodeTheme {
+  if (props.theme === 'dark' || props.theme === 'light') return props.theme
+  if (props.dark === true) return 'dark'
+  return 'light'
+}
+
+export function resolveCodeEditable(
+  props: Pick<CodeBaseProps, 'editable' | 'inline' | 'block'>,
+): boolean {
+  if (resolveCodeInline(props)) return false
+  return props.editable === true
+}
+
 export function computeCodeLineNumbers(code: string): string {
   if (!code) return '1'
   const numbers: number[] = []
@@ -240,17 +270,22 @@ export function codeClassName(
     showLineNumbers?: boolean
     showHeader?: boolean
     highlighted?: boolean
+    theme?: CodeTheme
+    editable?: boolean
   },
   extra?: string,
 ): string {
   const inline = options?.inline === true
+  const theme = options?.theme === 'dark' ? 'dark' : 'light'
   return cx(
     'yp-code',
     inline ? 'yp-code--inline' : 'yp-code--block',
+    `yp-code--${theme}`,
     options?.wordWrap && 'yp-code--word-wrap',
     options?.showLineNumbers && 'yp-code--show-line-numbers',
     options?.showHeader && 'yp-code--with-header',
     options?.highlighted && 'yp-code--highlighted',
+    options?.editable && 'yp-code--editable',
     extra,
   )
 }

@@ -71,6 +71,20 @@ export const codePropRows: ApiRow[] = [
     description: "块级头部（语言 + 复制）； CodeHighlighter",
     version: "0.1.0",
   },
+  {
+    name: "theme / dark",
+    type: "'light' | 'dark' / boolean",
+    defaultValue: "'light' / false",
+    description: "外观主题；dark 或 theme=\"dark\" 为黑底代码块",
+    version: "0.1.0",
+  },
+  {
+    name: "editable",
+    type: "boolean",
+    defaultValue: "false",
+    description: "块级可编辑；配合 v-model:code / onChange；行内模式忽略",
+    version: "0.1.0",
+  },
 ];
 
 export const codeEventRows: ApiRow[] = [
@@ -79,6 +93,13 @@ export const codeEventRows: ApiRow[] = [
     type: "(text: string) => void",
     defaultValue: "—",
     description: "复制成功回调",
+    version: "0.1.0",
+  },
+  {
+    name: "update:code / change",
+    type: "(value: string) => void",
+    defaultValue: "—",
+    description: "可编辑时内容变化（Vue v-model:code；React onChange）",
     version: "0.1.0",
   },
 ];

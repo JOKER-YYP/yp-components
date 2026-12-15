@@ -27,7 +27,18 @@
         class="yp-code__line-numbers"
         aria-hidden="true"
       >{{ lineNumbers }}</pre>
-      <pre class="yp-code__content"><code
+      <textarea
+        v-if="editable"
+        ref="editorRef"
+        class="yp-code__editor"
+        :value="draft"
+        :spellcheck="false"
+        :wrap="wordWrap ? 'soft' : 'off'"
+        aria-label="可编辑代码"
+        @input="onEditorInput"
+        @keydown="onEditorKeydown"
+      />
+      <pre v-else class="yp-code__content"><code
         v-if="highlighted"
         v-html="highlightedHtml"
       /><code v-else>{{ content }}</code></pre>
@@ -45,22 +56,25 @@
 </template>
 
 <script setup lang="ts">
-import { computed, ref, useSlots, watch } from 'vue'
+import { computed, nextTick, ref, useSlots, watch } from 'vue'
 import {
   codeClassName,
   computeCodeLineNumbers,
   copyCodeText,
   highlightCodeHtml,
   resolveCodeCopyable,
+  resolveCodeEditable,
   resolveCodeHeaderLabel,
   resolveCodeInline,
   resolveCodeLanguage,
   resolveCodeRawContent,
   resolveCodeShowHeader,
   resolveCodeShowLineNumbers,
+  resolveCodeTheme,
   resolveCodeWordWrap,
   type CodeCopyableConfig,
   type CodeHljsLike,
+  type CodeTheme,
 } from 'yp-shared'
 
 defineOptions({ name: 'YpCode' })
@@ -81,6 +95,9 @@ const props = withDefaults(
     copyable?: boolean | CodeCopyableConfig
     showHeader?: boolean
     header?: boolean | string
+    theme?: CodeTheme
+    dark?: boolean
+    editable?: boolean
   }>(),
   {
     code: '',
@@ -94,19 +111,24 @@ const props = withDefaults(
     uri: false,
     hljs: undefined,
     highlighter: undefined,
-    // undefined：与 showHeader 组合时默认可复制；显式 false 可关闭
     copyable: undefined,
     showHeader: false,
     header: undefined,
+    theme: undefined,
+    dark: false,
+    editable: false,
   },
 )
 
 const emit = defineEmits<{
   copy: [text: string]
+  'update:code': [value: string]
+  change: [value: string]
 }>()
 
 const slots = useSlots()
 const copied = ref(false)
+const editorRef = ref<HTMLTextAreaElement | null>(null)
 let copiedTimer = 0
 
 const isInline = computed(() => resolveCodeInline(props))
@@ -116,6 +138,8 @@ const showLineNumbers = computed(() => resolveCodeShowLineNumbers(props))
 const showHeader = computed(() => resolveCodeShowHeader(props))
 const headerLabel = computed(() => resolveCodeHeaderLabel(props))
 const copyConfig = computed(() => resolveCodeCopyable(props))
+const theme = computed(() => resolveCodeTheme(props))
+const editable = computed(() => resolveCodeEditable(props))
 
 const slotText = computed(() => {
   const nodes = slots.default?.()
@@ -132,16 +156,29 @@ const content = computed(() =>
   resolveCodeRawContent(props, props.code ? undefined : slotText.value || undefined),
 )
 
+const draft = ref(props.code ?? '')
+
+watch(
+  () => props.code,
+  (next) => {
+    const value = next ?? ''
+    if (value !== draft.value) draft.value = value
+    copied.value = false
+  },
+)
+
+const displayText = computed(() => (editable.value ? draft.value : content.value))
+
 const highlightResult = computed(() =>
-  highlightCodeHtml(content.value, language.value, {
+  highlightCodeHtml(displayText.value, language.value, {
     hljs: props.hljs,
     highlighter: props.highlighter,
   }),
 )
 
-const highlighted = computed(() => highlightResult.value.highlighted)
+const highlighted = computed(() => !editable.value && highlightResult.value.highlighted)
 const highlightedHtml = computed(() => highlightResult.value.html)
-const lineNumbers = computed(() => computeCodeLineNumbers(content.value))
+const lineNumbers = computed(() => computeCodeLineNumbers(displayText.value))
 
 const copyLabel = computed(() => {
   const tips = copyConfig.value && copyConfig.value.tooltips
@@ -158,13 +195,58 @@ const rootClass = computed(() =>
     showLineNumbers: showLineNumbers.value,
     showHeader: showHeader.value,
     highlighted: highlighted.value,
+    theme: theme.value,
+    editable: editable.value,
   }),
+)
+
+function emitCode(value: string) {
+  emit('update:code', value)
+  emit('change', value)
+}
+
+function onEditorInput(e: Event) {
+  const value = (e.target as HTMLTextAreaElement).value
+  draft.value = value
+  emitCode(value)
+  nextTick(syncEditorSize)
+}
+
+function onEditorKeydown(e: KeyboardEvent) {
+  if (e.key !== 'Tab') return
+  e.preventDefault()
+  const el = e.target as HTMLTextAreaElement
+  const start = el.selectionStart
+  const end = el.selectionEnd
+  const insert = '  '
+  const next = draft.value.slice(0, start) + insert + draft.value.slice(end)
+  draft.value = next
+  emitCode(next)
+  nextTick(() => {
+    el.selectionStart = el.selectionEnd = start + insert.length
+    syncEditorSize()
+  })
+}
+
+function syncEditorSize() {
+  const el = editorRef.value
+  if (!el) return
+  el.style.height = 'auto'
+  el.style.height = `${Math.max(el.scrollHeight, 48)}px`
+}
+
+watch(
+  [editable, draft],
+  () => {
+    if (editable.value) nextTick(syncEditorSize)
+  },
+  { flush: 'post' },
 )
 
 async function onCopy() {
   const cfg = copyConfig.value
   if (!cfg) return
-  const text = cfg.text ?? content.value
+  const text = cfg.text ?? displayText.value
   const ok = await copyCodeText(text)
   if (!ok) return
   copied.value = true
@@ -175,13 +257,6 @@ async function onCopy() {
     copied.value = false
   }, 1600)
 }
-
-watch(
-  () => props.code,
-  () => {
-    copied.value = false
-  },
-)
 
 defineExpose({
   copy: onCopy,

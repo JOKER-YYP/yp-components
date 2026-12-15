@@ -169,4 +169,9 @@ export {
   type NumberAnimationProps,
   type NumberAnimationRef,
 } from './number-animation'
+export {
+  StreamText,
+  type StreamTextProps,
+  type StreamTextRef,
+} from './stream-text'
 export { Code, type CodeProps, type CodeRef } from './code'

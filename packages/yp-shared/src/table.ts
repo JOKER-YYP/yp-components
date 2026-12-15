@@ -216,6 +216,12 @@ export interface TableVirtualConfig {
   /** TD：数据量低于阈值不开启；默认 100 */
   threshold?: number
   bufferSize?: number
+  /**
+   * 未传 scroll.y / maxHeight / height 时的默认视口高度（px 或 CSS）
+   * @default 400
+   */
+  height?: number | string
+  maxHeight?: number | string
 }
 
 export type TableDragSortMode = 'row' | 'row-handler' | 'col' | 'row-handler-col' | 'drag-col'
@@ -432,12 +438,15 @@ export interface TableBaseProps {
   className?: string
   customClass?: string
   /**
-   * 虚拟滚动：EP TableV2 / Naive virtual-scroll / TD scroll.type=virtual
-   * 别名 virtualScroll / virtualized；亦可 scroll: { type: 'virtual', y, threshold }
+   * 虚拟滚动 / 虚拟表格：EP TableV2 / Naive virtual-scroll / TD scroll.type=virtual
+   * 别名 virtualScroll / virtualized / virtualTable；亦可 scroll: { type: 'virtual', y, threshold }
+   * 开启后若未指定 scroll.y / maxHeight，默认视口高度 400px
    */
   virtual?: boolean | TableVirtualConfig
   virtualScroll?: boolean | TableVirtualConfig
   virtualized?: boolean | TableVirtualConfig
+  /** 同 virtual，语义别名「虚拟表格」 */
+  virtualTable?: boolean | TableVirtualConfig
   rowHeight?: number
   estimatedRowHeight?: number
   overscanRowCount?: number
@@ -543,8 +552,14 @@ export function resolveTableEmptyText(props: Partial<TableBaseProps>): string {
 
 export function resolveTableScrollY(props: Partial<TableBaseProps>): string | undefined {
   const y = props.scroll?.y ?? props.maxHeight ?? props.height
-  if (y == null) return undefined
-  return typeof y === 'number' ? `${y}px` : String(y)
+  if (y != null) return typeof y === 'number' ? `${y}px` : String(y)
+  // 开启虚拟滚动且未指定高度时给默认视口，避免仅设 virtual 却不生效
+  const virtualCfg = normalizeVirtualConfig(props)
+  if (virtualCfg && virtualCfg.enabled !== false) {
+    const fallback = virtualCfg.height ?? virtualCfg.maxHeight ?? 400
+    return typeof fallback === 'number' ? `${fallback}px` : String(fallback)
+  }
+  return undefined
 }
 
 export function resolveTableScrollX(props: Partial<TableBaseProps>): string | undefined {
@@ -1623,6 +1638,7 @@ export function normalizeVirtualConfig(
     pick(props.virtual) ||
     pick(props.virtualScroll) ||
     pick(props.virtualized) ||
+    pick(props.virtualTable) ||
     fromScroll
 
   if (!raw) return null
@@ -1634,6 +1650,8 @@ export function normalizeVirtualConfig(
     overscan: raw.overscan ?? raw.bufferSize ?? props.overscanRowCount ?? 5,
     threshold: raw.threshold ?? fromScroll?.threshold ?? 100,
     bufferSize: raw.bufferSize,
+    height: raw.height ?? raw.maxHeight,
+    maxHeight: raw.maxHeight ?? raw.height,
   }
 }
 

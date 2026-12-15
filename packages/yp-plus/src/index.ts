@@ -102,6 +102,7 @@ import { DynamicInput } from './dynamic-input'
 import { App } from './app'
 import { Marquee } from './marquee'
 import { NumberAnimation } from './number-animation'
+import { StreamText } from './stream-text'
 import { Code } from './code'
 
 const ModalWithConfirm = Object.assign(Modal, { confirm: modalConfirm })
@@ -229,6 +230,7 @@ const components = [
   App,
   Marquee,
   NumberAnimation,
+  StreamText,
   Code,
 ]
 
@@ -366,6 +368,7 @@ export {
   App,
   Marquee,
   NumberAnimation,
+  StreamText,
   Code,
 }
 
@@ -501,6 +504,7 @@ export default {
   App,
   Marquee,
   NumberAnimation,
+  StreamText,
   Code,
 }
 

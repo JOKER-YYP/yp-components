@@ -149,12 +149,13 @@ const tab = ref<"demo" | "api" | "guide">("demo");
         越小优先级越高，可叠加多列排序。
       </p>
       <DemoBlock :codes="multiSortCodes"><MultiSort /></DemoBlock>
-      <h2 id="虚拟滚动">虚拟滚动</h2>
+      <h2 id="虚拟滚动">虚拟表格</h2>
       <p class="demo-note">
-        <code>virtual</code> / <code>virtualScroll</code>；配合
+        <code>virtual</code> / <code>virtualTable</code> /
+        <code>virtualScroll</code>；配合
         <code>scroll.y</code> 或
         <code>max-height</code>；<code>rowHeight</code>、<code>threshold</code>
-        控制行高与开启阈值。
+        控制行高与开启阈值。未指定高度时默认视口 400px。
       </p>
       <DemoBlock :codes="virtualCodes"><Virtual /></DemoBlock>
       <h2 id="拖拽排序">拖拽排序</h2>

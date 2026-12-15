@@ -151,6 +151,135 @@ export function Demo() {
 }`,
 };
 
+export const editableCodes: DemoCodes = {
+  vue3: `<script setup>
+import { ref } from 'vue'
+import { Code } from 'yp-plus'
+
+const snippet = ref(\`function greet(name) {
+  return 'Hello, ' + name
+}
+greet('YP')\`)
+</script>
+
+<template>
+  <YpCode
+    v-model:code="snippet"
+    language="javascript"
+    editable
+    show-line-numbers
+    copyable
+    theme="dark"
+    show-header
+  />
+</template>`,
+  vue2: `<script>
+import { Code } from 'yp-ui'
+
+export default {
+  components: { YpCode: Code },
+  data() {
+    return {
+      snippet: \`function greet(name) {
+  return 'Hello, ' + name
+}
+greet('YP')\`,
+    }
+  },
+}
+</script>
+
+<template>
+  <yp-code
+    :code="snippet"
+    language="javascript"
+    editable
+    show-line-numbers
+    copyable
+    theme="dark"
+    show-header
+    @update:code="snippet = $event"
+  />
+</template>`,
+  react: `import { useState } from 'react'
+import { Code } from 'yp-react'
+
+export function Demo() {
+  const [snippet, setSnippet] = useState(\`function greet(name) {
+  return 'Hello, ' + name
+}
+greet('YP')\`)
+  return (
+    <Code
+      code={snippet}
+      language="javascript"
+      editable
+      showLineNumbers
+      copyable
+      theme="dark"
+      showHeader
+      onChange={setSnippet}
+    />
+  )
+}`,
+};
+
+export const darkCodes: DemoCodes = {
+  vue3: `<script setup>
+import { Code } from 'yp-plus'
+
+const snippet = \`function greet(name) {
+  return 'Hello, ' + name
+}
+greet('YP')\`
+</script>
+
+<template>
+  <YpCode
+    :code="snippet"
+    language="javascript"
+    theme="dark"
+    copyable
+    show-header
+  />
+</template>`,
+  vue2: `<script>
+import { Code } from 'yp-ui'
+
+const snippet = \`function greet(name) {
+  return 'Hello, ' + name
+}
+greet('YP')\`
+</script>
+
+<template>
+  <yp-code
+    :code="snippet"
+    language="javascript"
+    theme="dark"
+    copyable
+    show-header
+  />
+</template>`,
+  react: `import { Code } from 'yp-react'
+
+export function Demo() {
+  const snippet = \`function greet(name) {
+    return 'Hello, ' + name
+  }
+  greet('YP')\`
+  return (
+    <Code
+      code={snippet}
+      language="javascript"
+      theme="dark"
+      copyable
+      showHeader
+    />
+  )
+}`,
+};
+
 export const headerCodes: DemoCodes = {
   vue3: `<script setup>
 import { Code } from 'yp-plus'

@@ -1,10 +1,14 @@
 import {
   forwardRef,
   useCallback,
+  useEffect,
   useImperativeHandle,
   useMemo,
+  useRef,
   useState,
+  type ChangeEvent,
   type HTMLAttributes,
+  type KeyboardEvent,
   type ReactNode,
 } from 'react'
 import {
@@ -13,21 +17,25 @@ import {
   copyCodeText,
   highlightCodeHtml,
   resolveCodeCopyable,
+  resolveCodeEditable,
   resolveCodeHeaderLabel,
   resolveCodeInline,
   resolveCodeLanguage,
   resolveCodeRawContent,
   resolveCodeShowHeader,
   resolveCodeShowLineNumbers,
+  resolveCodeTheme,
   resolveCodeWordWrap,
   type CodeBaseProps,
 } from 'yp-shared'
 
 export interface CodeProps
   extends CodeBaseProps,
-    Omit<HTMLAttributes<HTMLElement>, 'children'> {
+    Omit<HTMLAttributes<HTMLElement>, 'children' | 'onChange'> {
   children?: ReactNode
   onCopy?: (text: string) => void
+  onChange?: (value: string) => void
+  onCodeChange?: (value: string) => void
 }
 
 export interface CodeRef {
@@ -61,9 +69,14 @@ export const Code = forwardRef<CodeRef, CodeProps>(function Code(
     copyable,
     showHeader = false,
     header,
+    theme,
+    dark = false,
+    editable = false,
     className,
     children,
     onCopy,
+    onChange,
+    onCodeChange,
     ...rest
   },
   ref,
@@ -83,9 +96,19 @@ export const Code = forwardRef<CodeRef, CodeProps>(function Code(
     copyable,
     showHeader,
     header,
+    theme,
+    dark,
+    editable,
   }
 
   const [copied, setCopied] = useState(false)
+  const [draft, setDraft] = useState(code)
+  const editorRef = useRef<HTMLTextAreaElement | null>(null)
+
+  useEffect(() => {
+    if (code !== draft) setDraft(code)
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [code])
 
   const isInline = resolveCodeInline(props)
   const languageName = resolveCodeLanguage(props)
@@ -94,6 +117,8 @@ export const Code = forwardRef<CodeRef, CodeProps>(function Code(
   const withHeader = resolveCodeShowHeader(props)
   const headerLabel = resolveCodeHeaderLabel(props)
   const copyConfig = resolveCodeCopyable(props)
+  const resolvedTheme = resolveCodeTheme(props)
+  const isEditable = resolveCodeEditable(props)
 
   const content = useMemo(
     () =>
@@ -105,18 +130,19 @@ export const Code = forwardRef<CodeRef, CodeProps>(function Code(
     [code, uri, trim, children],
   )
 
-  const { html, highlighted } = useMemo(
-    () =>
-      highlightCodeHtml(content, languageName, {
-        hljs,
-        highlighter,
-      }),
-    [content, languageName, hljs, highlighter],
-  )
+  const displayText = isEditable ? draft : content
+
+  const { html, highlighted } = useMemo(() => {
+    if (isEditable) return { html: '', highlighted: false }
+    return highlightCodeHtml(displayText, languageName, {
+      hljs,
+      highlighter,
+    })
+  }, [displayText, languageName, hljs, highlighter, isEditable])
 
   const lineNumberText = useMemo(
-    () => computeCodeLineNumbers(content),
-    [content],
+    () => computeCodeLineNumbers(displayText),
+    [displayText],
   )
 
   const copyLabel = useMemo(() => {
@@ -127,16 +153,63 @@ export const Code = forwardRef<CodeRef, CodeProps>(function Code(
     return copied ? '已复制' : '复制'
   }, [copyConfig, copied])
 
+  const emitCode = useCallback(
+    (value: string) => {
+      onChange?.(value)
+      onCodeChange?.(value)
+    },
+    [onChange, onCodeChange],
+  )
+
+  const syncEditorSize = useCallback(() => {
+    const el = editorRef.current
+    if (!el) return
+    el.style.height = 'auto'
+    el.style.height = `${Math.max(el.scrollHeight, 48)}px`
+  }, [])
+
+  useEffect(() => {
+    if (isEditable) syncEditorSize()
+  }, [isEditable, draft, syncEditorSize])
+
+  const onEditorChange = useCallback(
+    (e: ChangeEvent<HTMLTextAreaElement>) => {
+      const value = e.target.value
+      setDraft(value)
+      emitCode(value)
+    },
+    [emitCode],
+  )
+
+  const onEditorKeyDown = useCallback(
+    (e: KeyboardEvent<HTMLTextAreaElement>) => {
+      if (e.key !== 'Tab') return
+      e.preventDefault()
+      const el = e.currentTarget
+      const start = el.selectionStart
+      const end = el.selectionEnd
+      const insert = '  '
+      const next = draft.slice(0, start) + insert + draft.slice(end)
+      setDraft(next)
+      emitCode(next)
+      requestAnimationFrame(() => {
+        el.selectionStart = el.selectionEnd = start + insert.length
+        syncEditorSize()
+      })
+    },
+    [draft, emitCode, syncEditorSize],
+  )
+
   const doCopy = useCallback(async () => {
     if (!copyConfig) return
-    const text = copyConfig.text ?? content
+    const text = copyConfig.text ?? displayText
     const ok = await copyCodeText(text)
     if (!ok) return
     setCopied(true)
     copyConfig.onCopy?.()
     onCopy?.(text)
     window.setTimeout(() => setCopied(false), 1600)
-  }, [copyConfig, content, onCopy])
+  }, [copyConfig, displayText, onCopy])
 
   useImperativeHandle(ref, () => ({ copy: doCopy }), [doCopy])
 
@@ -148,6 +221,8 @@ export const Code = forwardRef<CodeRef, CodeProps>(function Code(
       showLineNumbers: lineNums,
       showHeader: withHeader,
       highlighted,
+      theme: resolvedTheme,
+      editable: isEditable,
     },
     className,
   )
@@ -192,13 +267,26 @@ export const Code = forwardRef<CodeRef, CodeProps>(function Code(
             {lineNumberText}
           </pre>
         ) : null}
-        <pre className="yp-code__content">
-          {highlighted ? (
-            <code dangerouslySetInnerHTML={{ __html: html }} />
-          ) : (
-            <code>{content}</code>
-          )}
-        </pre>
+        {isEditable ? (
+          <textarea
+            ref={editorRef}
+            className="yp-code__editor"
+            value={draft}
+            spellCheck={false}
+            wrap={wrap ? 'soft' : 'off'}
+            aria-label="可编辑代码"
+            onChange={onEditorChange}
+            onKeyDown={onEditorKeyDown}
+          />
+        ) : (
+          <pre className="yp-code__content">
+            {highlighted ? (
+              <code dangerouslySetInnerHTML={{ __html: html }} />
+            ) : (
+              <code>{content}</code>
+            )}
+          </pre>
+        )}
       </div>
 
       {copyConfig && !withHeader ? (

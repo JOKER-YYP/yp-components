@@ -13,6 +13,7 @@ export default defineConfig({
     nav: [
       { text: '指南', link: '/guide/installation' },
       { text: '组件', link: '/component/button' },
+      { text: '应用示例', link: '/examples/chat-assistant' },
       {
         text: '资源',
         items: [
@@ -30,6 +31,14 @@ export default defineConfig({
             { text: '安装', link: '/guide/installation' },
             { text: '快速开始', link: '/guide/quickstart' },
             { text: 'Locale 国际化', link: '/guide/locale' },
+          ],
+        },
+      ],
+      '/examples/': [
+        {
+          text: '应用示例',
+          items: [
+            { text: 'AI 对话', link: '/examples/chat-assistant' },
           ],
         },
       ],
@@ -149,6 +158,7 @@ export default defineConfig({
           items: [{ text: 'Tour 漫游引导', link: '/component/tour' },
             { text: 'Marquee 跑马灯', link: '/component/marquee' },
             { text: 'NumberAnimation 数字动画', link: '/component/number-animation' },
+            { text: 'StreamText 流式吐字', link: '/component/stream-text' },
             { text: 'Code 代码展示', link: '/component/code' },
             { text: 'App 应用根节点', link: '/component/app' },],
         },

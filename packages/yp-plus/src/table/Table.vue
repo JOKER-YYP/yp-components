@@ -649,6 +649,7 @@ const props = withDefaults(
     virtual: undefined,
     virtualScroll: undefined,
     virtualized: undefined,
+    virtualTable: undefined,
     showSummary: undefined,
   },
 )

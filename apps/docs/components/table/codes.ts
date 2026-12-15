@@ -892,88 +892,100 @@ const data = [ { key: '1', name: 'Tom', dept: '研发', years: 5 }, { key: '2', 
 };
 export const virtualCodes: DemoCodes = {
   vue3: `<script setup>
+import { computed, ref } from 'vue'
 import { Table } from 'yp-plus'
 
-const columns = [ { title: 'ID', dataIndex: 'id', width: 72 }, { title: 'Name', dataIndex: 'name', width: 140 }, { title: 'Department', dataIndex: 'dept', width: 120 }, { title: 'Address', dataIndex: 'address' }, ]
-const data = Array.from({ length: 200 }, (_, i) => ({ key: String(i + 1), id: i + 1, name: \`User \${i + 1}\`, dept: ['研发', '产品', '设计', '运营'][i % 4], address: \`No. \${(i % 50) + 1}, Grove St, Los Angeles\`, }))
+const rowCount = ref(1000)
+const columns = [
+  { title: 'ID', dataIndex: 'id', width: 72 },
+  { title: 'Name', dataIndex: 'name', width: 140 },
+  { title: 'Department', dataIndex: 'dept', width: 120 },
+  { title: 'Address', dataIndex: 'address' },
+]
+const data = computed(() =>
+  Array.from({ length: rowCount.value }, (_, i) => ({
+    key: String(i + 1),
+    id: i + 1,
+    name: \`User \${i + 1}\`,
+    dept: ['研发', '产品', '设计', '运营'][i % 4],
+    address: \`No. \${(i % 50) + 1}, Grove St, Los Angeles\`,
+  })),
+)
 </script>
 
 <template>
   <YpTable
     :columns="columns"
     :data-source="data"
-    virtual
+    virtual-table
     :row-height="48"
     :scroll="{ y: 320 }"
     stripe
     bordered
   />
-  <p class="hint">
-    约 200 行数据；<code>virtual</code> + <code>scroll.y</code>（或
-    <code>max-height</code>）开启虚拟滚动，可用
-    <code>rowHeight</code> 指定行高。
-  </p>
-</template>
-
-<style scoped>
-.hint {
-  margin-top: 12px;
-  color: var(--yp-color-text-secondary);
-  font-size: 14px;
-}
-</style>`,
+</template>`,
   vue2: `<script>
 import { Table } from 'yp-ui'
 
-const columns = [ { title: 'ID', dataIndex: 'id', width: 72 }, { title: 'Name', dataIndex: 'name', width: 140 }, { title: 'Department', dataIndex: 'dept', width: 120 }, { title: 'Address', dataIndex: 'address' }, ]
-const data = Array.from({ length: 200 }, (_, i) => ({ key: String(i + 1), id: i + 1, name: \`User \${i + 1}\`, dept: ['研发', '产品', '设计', '运营'][i % 4], address: \`No. \${(i % 50) + 1}, Grove St, Los Angeles\`, }))
+export default {
+  components: { YpTable: Table },
+  data() {
+    return {
+      columns: [
+        { title: 'ID', dataIndex: 'id', width: 72 },
+        { title: 'Name', dataIndex: 'name', width: 140 },
+        { title: 'Department', dataIndex: 'dept', width: 120 },
+        { title: 'Address', dataIndex: 'address' },
+      ],
+      data: Array.from({ length: 1000 }, (_, i) => ({
+        key: String(i + 1),
+        id: i + 1,
+        name: 'User ' + (i + 1),
+        dept: ['研发', '产品', '设计', '运营'][i % 4],
+        address: 'No. ' + ((i % 50) + 1) + ', Grove St, Los Angeles',
+      })),
+    }
+  },
+}
 </script>
 
 <template>
   <yp-table
     :columns="columns"
     :data-source="data"
-    virtual
+    virtual-table
     :row-height="48"
     :scroll="{ y: 320 }"
     stripe
     bordered
   />
-  <p class="hint">
-    约 200 行数据；<code>virtual</code> + <code>scroll.y</code>（或
-    <code>max-height</code>）开启虚拟滚动，可用
-    <code>rowHeight</code> 指定行高。
-  </p>
-</template>
-
-<style scoped>
-.hint {
-  margin-top: 12px;
-  color: var(--yp-color-text-secondary);
-  font-size: 14px;
-}
-</style>`,
+</template>`,
   react: `import { Table } from 'yp-react'
 
 export function Demo() {
-  const columns = [ { title: 'ID', dataIndex: 'id', width: 72 }, { title: 'Name', dataIndex: 'name', width: 140 }, { title: 'Department', dataIndex: 'dept', width: 120 }, { title: 'Address', dataIndex: 'address' }, ]
-const data = Array.from({ length: 200 }, (_, i) => ({ key: String(i + 1), id: i + 1, name: \`User \${i + 1}\`, dept: ['研发', '产品', '设计', '运营'][i % 4], address: \`No. \${(i % 50) + 1}, Grove St, Los Angeles\`, }))
+  const columns = [
+    { title: 'ID', dataIndex: 'id', width: 72 },
+    { title: 'Name', dataIndex: 'name', width: 140 },
+    { title: 'Department', dataIndex: 'dept', width: 120 },
+    { title: 'Address', dataIndex: 'address' },
+  ]
+  const data = Array.from({ length: 1000 }, (_, i) => ({
+    key: String(i + 1),
+    id: i + 1,
+    name: \`User \${i + 1}\`,
+    dept: ['研发', '产品', '设计', '运营'][i % 4],
+    address: \`No. \${(i % 50) + 1}, Grove St, Los Angeles\`,
+  }))
   return (
-    <>
-      <Table
-          columns={columns}
-          dataSource={data}
-          virtual
-          rowHeight={48}
-          scroll={{ y: 320 }}
-          stripe
-          bordered />
-        <p className="hint">
-          约 200 行数据；<code>virtual</code> + <code>scroll.y</code>（或
-          <code>max-height</code>）开启虚拟滚动，可用
-          <code>rowHeight</code> 指定行高。
-        </p>
-    </>
+    <Table
+      columns={columns}
+      dataSource={data}
+      virtualTable
+      rowHeight={48}
+      scroll={{ y: 320 }}
+      stripe
+      bordered
+    />
   )
 }`,
 };

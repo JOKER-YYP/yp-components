@@ -8,12 +8,16 @@ import Inline from "./inline.vue";
 import LineNumbers from "./line-numbers.vue";
 import WordWrap from "./word-wrap.vue";
 import Header from "./header.vue";
+import Dark from "./dark.vue";
+import Editable from "./editable.vue";
 import {
   basicCodes,
   inlineCodes,
   lineNumbersCodes,
   wordWrapCodes,
   headerCodes,
+  darkCodes,
+  editableCodes,
 } from "./codes";
 import {
   codePropRows,
@@ -57,6 +61,17 @@ const tab = ref<"demo" | "api" | "guide">("demo");
         <code>copyable.tooltips</code>
       </p>
       <DemoBlock :codes="headerCodes"><Header /></DemoBlock>
+      <h2 id="黑色背景">黑色背景</h2>
+      <p class="demo-desc">
+        <code>theme="dark"</code> 或 <code>dark</code> 启用黑底代码块。
+      </p>
+      <DemoBlock :codes="darkCodes"><Dark /></DemoBlock>
+      <h2 id="可编辑">可编辑</h2>
+      <p class="demo-desc">
+        <code>editable</code> 后块级变为可输入；配合
+        <code>v-model:code</code>（React 用 <code>onChange</code>）。编辑态暂不应用语法高亮。
+      </p>
+      <DemoBlock :codes="editableCodes"><Editable /></DemoBlock>
     </div>
     <div v-show="tab === 'api'">
       <h2 id="code-api">Code API</h2>

@@ -631,6 +631,7 @@ export default {
     virtual: [Boolean, Object],
     virtualScroll: [Boolean, Object],
     virtualized: [Boolean, Object],
+    virtualTable: [Boolean, Object],
     rowHeight: Number,
     estimatedRowHeight: Number,
     overscanRowCount: Number,
