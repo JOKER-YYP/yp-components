@@ -104,6 +104,7 @@ import { App } from './app'
 import { Marquee } from './marquee'
 import { NumberAnimation } from './number-animation'
 import { StreamText } from './stream-text'
+import { GridLayout, GridItem } from './grid-layout'
 import { Code } from './code'
 
 const ModalWithConfirm = Object.assign(Modal, { confirm: modalConfirm })
@@ -231,6 +232,8 @@ const components = [
   Marquee,
   NumberAnimation,
   StreamText,
+  GridLayout,
+  GridItem,
   Code,
 ]
 
@@ -367,6 +370,8 @@ export {
   Marquee,
   NumberAnimation,
   StreamText,
+  GridLayout,
+  GridItem,
   Code,
 }
 
@@ -502,6 +507,8 @@ export default {
   Marquee,
   NumberAnimation,
   StreamText,
+  GridLayout,
+  GridItem,
   Code,
 }
 

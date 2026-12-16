@@ -151,6 +151,7 @@ export default defineConfig({
             { text: 'Splitter 分隔面板', link: '/component/splitter' },
             { text: 'Container 布局容器', link: '/component/container' },
             { text: 'PageHeader 页头', link: '/component/page-header' },
+            { text: 'GridLayout 栅格布局', link: '/component/grid-layout' },
           ],
         },
         {

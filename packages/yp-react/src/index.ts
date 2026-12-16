@@ -174,4 +174,10 @@ export {
   type StreamTextProps,
   type StreamTextRef,
 } from './stream-text'
+export {
+  GridLayout,
+  GridItem,
+  type GridLayoutProps,
+  type GridItemProps,
+} from './grid-layout'
 export { Code, type CodeProps, type CodeRef } from './code'

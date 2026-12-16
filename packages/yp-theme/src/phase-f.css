@@ -1405,3 +1405,113 @@
 .yp-code--dark .hljs-meta {
   color: #9cdcfe;
 }
+
+/* ── GridLayout 可拖拽栅格（禅道首页式仪表盘） ── */
+.yp-grid-layout {
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+  user-select: none;
+}
+.yp-grid-layout--dragging,
+.yp-grid-layout--resizing {
+  cursor: grabbing;
+}
+.yp-grid-item {
+  position: absolute;
+  left: 0;
+  top: 0;
+  box-sizing: border-box;
+  transition:
+    transform 0.18s ease,
+    width 0.18s ease,
+    height 0.18s ease;
+  will-change: transform;
+}
+.yp-grid-layout--dragging .yp-grid-item:not(.yp-grid-item--dragging),
+.yp-grid-layout--resizing .yp-grid-item:not(.yp-grid-item--resizing) {
+  transition:
+    transform 0.18s ease,
+    width 0.18s ease,
+    height 0.18s ease;
+}
+.yp-grid-item--dragging,
+.yp-grid-item--resizing {
+  transition: none;
+  opacity: 0.92;
+  z-index: 20;
+}
+.yp-grid-item--placeholder {
+  z-index: 1;
+  pointer-events: none;
+  border: 1px dashed color-mix(in srgb, var(--yp-color-primary, #1677ff) 55%, #fff);
+  background: color-mix(in srgb, var(--yp-color-primary, #1677ff) 10%, transparent);
+  border-radius: var(--yp-radius-md, 8px);
+}
+.yp-grid-item__inner {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: var(--yp-radius-md, 8px);
+  background: var(--yp-color-bg, #fff);
+  border: 1px solid var(--yp-color-border, #e8e8e8);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04);
+  box-sizing: border-box;
+}
+.yp-grid-item__drag {
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.yp-grid-layout--dragging .yp-grid-item__drag {
+  cursor: grabbing;
+}
+.yp-grid-item__resize {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 16px;
+  height: 16px;
+  cursor: se-resize;
+  z-index: 3;
+  touch-action: none;
+  border-radius: 0 0 var(--yp-radius-md, 8px) 0;
+  opacity: 0.55;
+  transition: opacity 0.15s ease, background-color 0.15s ease;
+  background-color: transparent;
+}
+.yp-grid-item__resize::before {
+  content: '';
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 9px;
+  height: 9px;
+  box-sizing: border-box;
+  border-right: 2px solid var(--yp-color-text-placeholder, #98a2b3);
+  border-bottom: 2px solid var(--yp-color-text-placeholder, #98a2b3);
+  border-radius: 0 0 2px 0;
+  pointer-events: none;
+}
+.yp-grid-item:hover .yp-grid-item__resize,
+.yp-grid-item--resizing .yp-grid-item__resize {
+  opacity: 1;
+}
+.yp-grid-item__resize:hover,
+.yp-grid-item--resizing .yp-grid-item__resize {
+  background-color: color-mix(
+    in srgb,
+    var(--yp-color-primary, #1677ff) 10%,
+    transparent
+  );
+}
+.yp-grid-item__resize:hover::before,
+.yp-grid-item--resizing .yp-grid-item__resize::before {
+  border-color: var(--yp-color-primary, #1677ff);
+}
+@media (prefers-reduced-motion: reduce) {
+  .yp-grid-item {
+    transition: none;
+  }
+}
