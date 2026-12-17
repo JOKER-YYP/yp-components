@@ -106,6 +106,16 @@ import { StreamText } from './stream-text'
 import { GridLayout, GridItem } from './grid-layout'
 import { Code } from './code'
 import { Capture } from './capture'
+import { Copy } from './copy'
+import { VirtualList } from './virtual-list'
+import { Markdown } from './markdown'
+import { Bubble, BubbleList } from './bubble'
+import { Conversations } from './conversations'
+import { ContextMenu } from './context-menu'
+import { CheckCard, CheckCardGroup } from './check-card'
+import { InfiniteScroll } from './infinite-scroll'
+import { JsonViewer } from './json-viewer'
+import { Diff } from './diff'
 
 const ModalWithConfirm = Object.assign(Modal, { confirm: modalConfirm })
 
@@ -237,6 +247,18 @@ const components = [
   GridItem,
   Code,
   Capture,
+  Copy,
+  VirtualList,
+  Markdown,
+  Bubble,
+  BubbleList,
+  Conversations,
+  ContextMenu,
+  CheckCard,
+  CheckCardGroup,
+  InfiniteScroll,
+  JsonViewer,
+  Diff,
 ]
 
 const install: Plugin['install'] = (app: App) => {
@@ -378,6 +400,18 @@ export {
   GridItem,
   Code,
   Capture,
+  Copy,
+  VirtualList,
+  Markdown,
+  Bubble,
+  BubbleList,
+  Conversations,
+  ContextMenu,
+  CheckCard,
+  CheckCardGroup,
+  InfiniteScroll,
+  JsonViewer,
+  Diff,
 }
 
 export { loadingBar, useLoadingBar } from './loading-bar'
@@ -517,6 +551,18 @@ export default {
   GridItem,
   Code,
   Capture,
+  Copy,
+  VirtualList,
+  Markdown,
+  Bubble,
+  BubbleList,
+  Conversations,
+  ContextMenu,
+  CheckCard,
+  CheckCardGroup,
+  InfiniteScroll,
+  JsonViewer,
+  Diff,
 }
 
 export type * from 'yp-shared'

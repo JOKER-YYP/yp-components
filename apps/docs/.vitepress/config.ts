@@ -156,13 +156,35 @@ export default defineConfig({
           ],
         },
         {
+          text: 'AI 对话',
+          items: [
+            { text: 'Bubble 对话气泡', link: '/component/bubble' },
+            { text: 'Conversations 会话列表', link: '/component/conversations' },
+            { text: 'Markdown', link: '/component/markdown' },
+            { text: 'StreamText 流式吐字', link: '/component/stream-text' },
+            { text: 'Copy 一键复制', link: '/component/copy' },
+            { text: 'VirtualList 虚拟列表', link: '/component/virtual-list' },
+          ],
+        },
+        {
+          text: '中后台',
+          items: [
+            { text: 'ContextMenu 右键菜单', link: '/component/context-menu' },
+            { text: 'CheckCard 可选卡片', link: '/component/check-card' },
+            { text: 'InfiniteScroll 触底加载', link: '/component/infinite-scroll' },
+            { text: 'JsonViewer JSON 查看', link: '/component/json-viewer' },
+            { text: 'Diff 文本对比', link: '/component/diff' },
+          ],
+        },
+        {
           text: 'Other 其他',
-          items: [{ text: 'Tour 漫游引导', link: '/component/tour' },
+          items: [
+            { text: 'Tour 漫游引导', link: '/component/tour' },
             { text: 'Marquee 跑马灯', link: '/component/marquee' },
             { text: 'NumberAnimation 数字动画', link: '/component/number-animation' },
-            { text: 'StreamText 流式吐字', link: '/component/stream-text' },
             { text: 'Code 代码展示', link: '/component/code' },
-            { text: 'App 应用根节点', link: '/component/app' },],
+            { text: 'App 应用根节点', link: '/component/app' },
+          ],
         },
         {
           text: 'Config 配置',
