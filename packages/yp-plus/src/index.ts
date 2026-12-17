@@ -105,6 +105,7 @@ import { NumberAnimation } from './number-animation'
 import { StreamText } from './stream-text'
 import { GridLayout, GridItem } from './grid-layout'
 import { Code } from './code'
+import { Capture } from './capture'
 
 const ModalWithConfirm = Object.assign(Modal, { confirm: modalConfirm })
 
@@ -235,6 +236,7 @@ const components = [
   GridLayout,
   GridItem,
   Code,
+  Capture,
 ]
 
 const install: Plugin['install'] = (app: App) => {
@@ -375,6 +377,7 @@ export {
   GridLayout,
   GridItem,
   Code,
+  Capture,
 }
 
 export { loadingBar, useLoadingBar } from './loading-bar'
@@ -513,6 +516,7 @@ export default {
   GridLayout,
   GridItem,
   Code,
+  Capture,
 }
 
 export type * from 'yp-shared'

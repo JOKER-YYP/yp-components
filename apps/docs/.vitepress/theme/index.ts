@@ -1,7 +1,8 @@
 import DefaultTheme from 'vitepress/theme'
 import type { Theme } from 'vitepress'
 import YpPlus from 'yp-plus'
-// 开发态 yp-plus 走源码时，样式由 yp-plus → yp-theme/index.css 引入（见 vite alias）
+// 保证文档始终带上组件样式（不依赖 yp-plus 入口是否拆出 CSS）
+import 'yp-theme/index.css'
 import DemoBlock from './components/DemoBlock.vue'
 import ComponentTabs from './components/ComponentTabs.vue'
 import ButtonPlayground from './components/ButtonPlayground.vue'

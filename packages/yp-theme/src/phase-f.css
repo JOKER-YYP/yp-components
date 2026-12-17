@@ -1515,3 +1515,86 @@
     transition: none;
   }
 }
+
+/* ── Capture 长图容器 ── */
+.yp-capture {
+  position: relative;
+  box-sizing: border-box;
+}
+.yp-capture__action {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+.yp-capture__btn {
+  height: 32px;
+  padding: 0 14px;
+  border: 1px solid var(--yp-color-border, #d9d9d9);
+  border-radius: var(--yp-radius-sm, 6px);
+  background: var(--yp-color-bg-container, #fff);
+  color: var(--yp-color-text, #1f2329);
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.yp-capture__btn:hover:not(:disabled) {
+  border-color: var(--yp-color-primary, #1677ff);
+  color: var(--yp-color-primary, #1677ff);
+}
+.yp-capture__btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+.yp-capture__body {
+  box-sizing: border-box;
+}
+.yp-capture__header,
+.yp-capture__footer,
+.yp-capture__content {
+  box-sizing: border-box;
+}
+.yp-capture--capturing {
+  pointer-events: none;
+}
+.yp-capture--capturing .yp-capture__body {
+  opacity: 0.92;
+}
+
+/* pick：QQ 式多选条目 */
+.yp-capture--pick [data-yp-capture-item] {
+  position: relative;
+  cursor: pointer;
+  transition: box-shadow 0.15s ease, background-color 0.15s ease;
+}
+.yp-capture--pick [data-yp-capture-item]::before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 50%;
+  width: 18px;
+  height: 18px;
+  margin-top: -9px;
+  box-sizing: border-box;
+  border: 1.5px solid var(--yp-color-border, #c9cdd4);
+  border-radius: 50%;
+  background: #fff;
+  z-index: 2;
+  pointer-events: none;
+}
+.yp-capture--pick [data-yp-capture-item].yp-capture-item--selected::before,
+.yp-capture--pick [data-yp-capture-item][data-yp-capture-selected]::before {
+  border-color: var(--yp-color-primary, #1677ff);
+  background: var(--yp-color-primary, #1677ff);
+  box-shadow: inset 0 0 0 3px #fff;
+}
+.yp-capture--pick [data-yp-capture-item].yp-capture-item--selected,
+.yp-capture--pick [data-yp-capture-item][data-yp-capture-selected] {
+  background-color: color-mix(
+    in srgb,
+    var(--yp-color-primary, #1677ff) 8%,
+    transparent
+  );
+}

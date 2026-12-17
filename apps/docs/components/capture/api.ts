@@ -1,0 +1,216 @@
+import type { ApiRow } from '../button/api'
+
+export const capturePropRows: ApiRow[] = [
+  {
+    name: 'scale',
+    type: 'number',
+    defaultValue: '2',
+    description: '导出清晰度倍率（DPI = 96 × scale）',
+    version: '0.1.0',
+  },
+  {
+    name: 'backgroundColor',
+    type: 'string',
+    defaultValue: "'#ffffff'",
+    description: '导出背景色',
+    version: '0.1.0',
+  },
+  {
+    name: 'type',
+    type: "'png' | 'jpeg'",
+    defaultValue: "'png'",
+    description: '图片格式',
+    version: '0.1.0',
+  },
+  {
+    name: 'quality',
+    type: 'number',
+    defaultValue: '0.92',
+    description: 'JPEG 质量（0~1）',
+    version: '0.1.0',
+  },
+  {
+    name: 'filename',
+    type: 'string',
+    defaultValue: "'capture.png'",
+    description: 'download() 默认文件名',
+    version: '0.1.0',
+  },
+  {
+    name: 'showAction',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: '是否显示内置导出按钮',
+    version: '0.1.0',
+  },
+  {
+    name: 'actionText',
+    type: 'string',
+    defaultValue: "'导出长图'",
+    description: '内置按钮文案',
+    version: '0.1.0',
+  },
+  {
+    name: 'disabled',
+    type: 'boolean',
+    defaultValue: 'false',
+    description: '禁用导出',
+    version: '0.1.0',
+  },
+  {
+    name: 'mode',
+    type: "'full' | 'pick'",
+    defaultValue: "'full'",
+    description: 'full=截整容器；pick=多选条目后纵向拼接（聊天多选场景）',
+    version: '0.1.0',
+  },
+  {
+    name: 'itemSelector',
+    type: 'string',
+    defaultValue: "'[data-yp-capture-item]'",
+    description: 'pick 模式下可选项选择器',
+    version: '0.1.0',
+  },
+  {
+    name: 'selectedKeys',
+    type: '(string | number)[]',
+    defaultValue: '[]',
+    description: '已选条目 key，支持 v-model:selectedKeys；条目用 data-yp-capture-key',
+    version: '0.1.0',
+  },
+  {
+    name: 'itemGap',
+    type: 'number',
+    defaultValue: '0',
+    description: 'pick 拼接时条目间距（px）',
+    version: '0.1.0',
+  },
+  {
+    name: 'minSelect',
+    type: 'number',
+    defaultValue: '1',
+    description: 'pick 导出前最少选中条数',
+    version: '0.1.0',
+  },
+]
+
+export const captureEventRows: ApiRow[] = [
+  {
+    name: 'start',
+    type: '() => void',
+    defaultValue: '—',
+    description: '开始导出',
+    version: '0.1.0',
+  },
+  {
+    name: 'success',
+    type: '(result: CaptureResult) => void',
+    defaultValue: '—',
+    description: '导出成功，返回 dataURL / 尺寸等',
+    version: '0.1.0',
+  },
+  {
+    name: 'error',
+    type: '(error: unknown) => void',
+    defaultValue: '—',
+    description: '导出失败',
+    version: '0.1.0',
+  },
+  {
+    name: 'update:selectedKeys',
+    type: '(keys: (string | number)[]) => void',
+    defaultValue: '—',
+    description: 'pick 模式下选中变化（v-model）',
+    version: '0.1.0',
+  },
+  {
+    name: 'selectChange',
+    type: '(keys: (string | number)[]) => void',
+    defaultValue: '—',
+    description: 'pick 模式下选中变化',
+    version: '0.1.0',
+  },
+]
+
+export const captureSlotRows: ApiRow[] = [
+  {
+    name: 'default',
+    type: '{ capturing, mode, selectedKeys, selectedCount }',
+    defaultValue: '—',
+    description: '主体内容；pick 模式下放可选项',
+    version: '0.1.0',
+  },
+  {
+    name: 'header',
+    type: '{ capturing, mode, selectedKeys, selectedCount }',
+    defaultValue: '—',
+    description: '可选；导出时长图顶部（品牌栏等）。不传则不渲染',
+    version: '0.1.0',
+  },
+  {
+    name: 'footer',
+    type: '{ capturing, mode, selectedKeys, selectedCount }',
+    defaultValue: '—',
+    description: '可选；导出时长图底部（二维码 / 广告等）。不传则不渲染',
+    version: '0.1.0',
+  },
+  {
+    name: 'action',
+    type: '{ capturing, disabled, download, ... }',
+    defaultValue: '—',
+    description: '自定义操作区（showAction 时生效，自动忽略导出）',
+    version: '0.1.0',
+  },
+]
+
+export const captureExposeRows: ApiRow[] = [
+  {
+    name: 'toDataURL',
+    type: '() => Promise<CaptureResult>',
+    defaultValue: '—',
+    description: '导出为 DataURL',
+    version: '0.1.0',
+  },
+  {
+    name: 'toBlob',
+    type: '() => Promise<CaptureResult>',
+    defaultValue: '—',
+    description: '导出为 Blob + DataURL',
+    version: '0.1.0',
+  },
+  {
+    name: 'download',
+    type: '() => Promise<CaptureResult>',
+    defaultValue: '—',
+    description: '导出并触发浏览器下载',
+    version: '0.1.0',
+  },
+  {
+    name: 'getTarget',
+    type: '() => HTMLElement | null',
+    defaultValue: '—',
+    description: '获取截图目标 DOM',
+    version: '0.1.0',
+  },
+  {
+    name: 'selectAll',
+    type: '() => void',
+    defaultValue: '—',
+    description: 'pick：全选条目',
+    version: '0.1.0',
+  },
+  {
+    name: 'clearSelection',
+    type: '() => void',
+    defaultValue: '—',
+    description: 'pick：清空选中',
+    version: '0.1.0',
+  },
+  {
+    name: 'getSelectedElements',
+    type: '() => HTMLElement[]',
+    defaultValue: '—',
+    description: 'pick：按 DOM 顺序返回已选节点',
+    version: '0.1.0',
+  },
+]

@@ -152,6 +152,7 @@ export default defineConfig({
             { text: 'Container 布局容器', link: '/component/container' },
             { text: 'PageHeader 页头', link: '/component/page-header' },
             { text: 'GridLayout 栅格布局', link: '/component/grid-layout' },
+            { text: 'Capture 长图容器', link: '/component/capture' },
           ],
         },
         {
@@ -188,7 +189,7 @@ export default defineConfig({
         '@docs': resolve(__dirname, '..'),
         // config 在 apps/docs/.vitepress → 需上溯三级到仓库根
         'yp-shared': resolve(__dirname, '../../../packages/yp-shared/src/index.ts'),
-        // Menu 等走源码 HMR；完整样式在 theme dist
+        // Menu / GridLayout 等走源码 HMR；完整样式在 theme dist
         'yp-plus': resolve(__dirname, '../../../packages/yp-plus/src/index.ts'),
         'yp-theme/index.css': resolve(
           __dirname,
